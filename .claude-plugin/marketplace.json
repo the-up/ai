@@ -1,0 +1,13 @@
+{
+  "name": "agent-rules",
+  "owner": {
+    "name": "agent-rules"
+  },
+  "description": "Marketplace for the agent-rules plugin",
+  "plugins": [
+    {
+      "name": "agent-rules",
+      "source": "./"
+    }
+  ]
+}
