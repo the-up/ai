@@ -31,3 +31,20 @@ If you also load the rules another way, such as a link under `~/.claude/rules`, 
 ## Versioning
 
 `plugin.json` deliberately has no `version` field: every commit on the default branch is a new version and reaches users through automatic updates.
+
+## Checks
+
+[CI](.github/workflows/ci.yml) runs on every pull request and every push to `main`:
+
+- `claude plugin validate .` validates the marketplace and plugin manifests.
+- [`check-skills.sh`](.github/scripts/check-skills.sh) checks that each skill's `name` matches its folder and that its `description` is a single line of at most 1,024 characters without `<` or `>`, which the claude.ai sync treats as XML tags. It also checks that `AGENTS.md` links every skill and stays within the 10,000-character limit for hook output, and that relative links resolve.
+- gitleaks scans the Git history for secrets.
+
+On pull requests, [`check-pull-request.sh`](.github/scripts/check-pull-request.sh) also checks the title, branch name, and commit headers against the [commit](skills/commits/SKILL.md) and [branch](skills/workspace-and-branch/SKILL.md) rules.
+
+Run the first two checks locally before you push:
+
+```bash
+claude plugin validate .
+.github/scripts/check-skills.sh
+```
