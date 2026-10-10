@@ -1,6 +1,6 @@
 ---
 name: commits
-description: "Commit message rules: the <TASK-KEY>: <Subject> header, body and footers, revert messages, one logical change per commit, and the regexes that validate headers and branch names. Load before committing."
+description: "Commit message rules: the header format (task key and imperative subject), body and footers, revert messages, one logical change per commit, and the regexes that validate headers and branch names. Load before committing."
 ---
 
 # Commits
