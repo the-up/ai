@@ -1,0 +1,20 @@
+---
+name: architecture-and-code
+description: "Architecture and code rules: existing layer and module boundaries, where business logic lives, reuse, error handling, structured logging, reversible migrations, N+1 queries, translation files, UTC time, money amounts, dependency choice, Node.js and pnpm. Load when writing code or adding dependencies."
+---
+
+# Architecture and Code
+
+- Follow the existing architecture and its domain, module, layer, and component boundaries. MVC and DDD aren't alternatives to each other; if the project uses both, respect the boundaries of both.
+- Keep business rules in the project's business logic layer; don't move them into controllers or views.
+- Before building a new structure, evaluate the existing components, services, utilities, and domain models; reuse them when they fit. Write new code to be reusable.
+- Reduce duplication; don't add abstractions or layers for hypothetical needs.
+- Keep the existing technology and UI standards.
+- Handle error cases and backward compatibility; don't swallow errors silently.
+- Record errors and important events with structured logs that can be correlated by request ID.
+- Make database changes with reversible, backward-compatible migrations.
+- Avoid N+1 queries and unnecessary network or database calls.
+- In multilingual projects, don't hard-code user-facing text; keep it in translation files.
+- Store time in UTC and display it in the user's time zone; store money amounts as integer minor units or as decimals, not as floats.
+- When adding a dependency or tool, choose the option that is compatible with the project and its license, the latest stable release, not deprecated, actively maintained, and widely used. Commit the lock file; install from the lock file in CI.
+- In Node.js projects, recommend the current Node.js LTS release as the runtime and pnpm instead of npm as the package manager in every environment, including local development (Windows, Linux, and macOS), CI/CD, and prod. Pin the Node.js and pnpm versions with the `engines` and `packageManager` fields, and use the same versions in every environment. Write scripts and setup steps to be cross-platform; don't tie them to one operating system or shell. If the project uses another package manager, follow it and propose moving to pnpm as separate work. If that's approved, install pnpm in every environment with the official method.
