@@ -1,50 +1,56 @@
-# Agent Rules
+# Claude Code Plugins by hmtkyn
 
-Development rules for AI coding agents. [AGENTS.md](AGENTS.md) lists the rules in workflow order, and each rule lives in `skills/<name>/SKILL.md`.
+This repository is the `hmtkyn` Claude Code plugin marketplace. Each plugin lives in its own folder under `plugins/`, and [`marketplace.json`](.claude-plugin/marketplace.json) lists it by name. A plugin's ID is its name followed by the marketplace name, such as `agent-rules@hmtkyn`.
 
-The repository is also a Claude Code plugin marketplace. Its `agent-rules` plugin:
+## Plugins
 
-- provides each rule as an `agent-rules:<name>` skill,
-- adds the `AGENTS.md` index to the context at the start of every session and after compaction.
+| Plugin | ID | Description |
+| :- | :- | :- |
+| [Agent Rules](plugins/agent-rules) | `agent-rules@hmtkyn` | Development rules for AI coding agents as skills, with the rule index added to every session |
 
 ## Installation
 
 ### With a claude.ai account
 
-1. On claude.ai, go to **Customize > Plugins > Add > Add marketplace** and add this repository. For a private repository, connect your GitHub account and give the Claude GitHub App access to the repository.
+1. On claude.ai, go to **Customize > Plugins > Add > Add marketplace** and add `hmtkyn/claude-plugins`. The repository is private, so connect your GitHub account and give the Claude GitHub App access to it.
 2. Turn on **Sync automatically** for the marketplace.
-3. Add the `agent-rules` plugin.
+3. Add the plugins you want.
 
-The plugin reaches Claude Code sessions on every device signed in with the same account as `agent-rules@synced`. Claude Code syncs it in the background each time it starts; to use an update in a session that's already open, run `/reload-plugins`.
+Each plugin reaches Claude Code sessions on every device signed in with the same account as `<plugin>@synced`, such as `agent-rules@synced`. Claude Code syncs plugins in the background each time it starts; to use an update in a session that's already open, run `/reload-plugins`.
 
 ### On a single device
 
 ```bash
-claude plugin marketplace add <owner>/agent-rules
-claude plugin install agent-rules@agent-rules
+claude plugin marketplace add https://github.com/hmtkyn/claude-plugins.git
+claude plugin install agent-rules@hmtkyn
 ```
 
-To keep the plugin updated, go to `/plugin` > **Marketplaces** > `agent-rules` and select **Enable auto-update**.
-
-If you also load the rules another way, such as a link under `~/.claude/rules`, remove it after installing the plugin; otherwise the rules load twice.
+Because the repository is private, Claude Code clones it with your Git credentials, such as the ones `gh auth setup-git` stores. To keep the plugins updated, go to `/plugin` > **Marketplaces** > `hmtkyn` and select **Enable auto-update**.
 
 ## Versioning
 
-`plugin.json` deliberately has no `version` field: every commit on the default branch is a new version and reaches users through automatic updates.
+The plugins deliberately have no `version` field: Claude Code uses the commit SHA as the version, so every commit on the default branch reaches users through automatic updates. That's why `claude plugin validate` warns that no version is specified, and why CI runs it without `--strict`.
+
+## Add a plugin
+
+1. Create `plugins/<name>/.claude-plugin/plugin.json` with the plugin's `name`, a `description`, and `hmtkyn` as the `author`. Add the plugin's components, such as `skills/` or `hooks/hooks.json`, and a `README.md` next to them.
+2. Add an entry to [`marketplace.json`](.claude-plugin/marketplace.json) with the same `name` and the source `./plugins/<name>`.
+3. Add the plugin to the [table](#plugins), then run the checks below.
 
 ## Checks
 
 [CI](.github/workflows/ci.yml) runs on every pull request and every push to `main`:
 
-- `claude plugin validate .` validates the marketplace and plugin manifests.
-- [`check-skills.sh`](.github/scripts/check-skills.sh) checks that each skill's `name` matches its folder and that its `description` is a single line of at most 1,024 characters without `<` or `>`, which the claude.ai sync treats as XML tags. It also checks that `AGENTS.md` links every skill and stays within the 10,000-character limit for hook output, and that relative links resolve.
+- `claude plugin validate` validates the marketplace from the repository root, then each plugin from its own folder, which also checks the plugin's skills and hooks.
+- [`check-plugins.sh`](.github/scripts/check-plugins.sh) checks that each folder under `plugins/` has a manifest with the folder's name and a marketplace entry with the source `./plugins/<name>`, and that every relative marketplace source exists. It checks that each skill's `name` matches its folder and that its `description` is a single line of at most 1,024 characters without `<` or `>`, which the claude.ai sync treats as XML tags. For a plugin with an `AGENTS.md`, it also checks that the file links every skill and stays within the 10,000-character limit for hook output. Finally, it checks that relative links resolve.
 - gitleaks scans the Git history for secrets.
 
-On pull requests, [`check-pull-request.sh`](.github/scripts/check-pull-request.sh) also checks the title, branch name, and commit headers against the [commit](skills/commits/SKILL.md) and [branch](skills/workspace-and-branch/SKILL.md) rules.
+On pull requests, [`check-pull-request.sh`](.github/scripts/check-pull-request.sh) also checks the title, branch name, and commit headers against the [commit](plugins/agent-rules/skills/commits/SKILL.md) and [branch](plugins/agent-rules/skills/workspace-and-branch/SKILL.md) rules.
 
 Run the first two checks locally before you push:
 
 ```bash
 claude plugin validate .
-.github/scripts/check-skills.sh
+for plugin in plugins/*/; do claude plugin validate "$plugin"; done
+.github/scripts/check-plugins.sh
 ```

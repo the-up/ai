@@ -2,5 +2,11 @@
   "name": "agent-rules",
   "displayName": "Agent Rules",
   "description": "Development rules for AI coding agents as skills, with the rule index added to every session",
+  "author": {
+    "name": "hmtkyn",
+    "url": "https://github.com/hmtkyn"
+  },
+  "homepage": "https://github.com/hmtkyn/claude-plugins/tree/main/plugins/agent-rules#readme",
+  "repository": "https://github.com/hmtkyn/claude-plugins",
   "keywords": ["agents-md", "coding-guidelines", "developer-workflow"]
 }

@@ -13,8 +13,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  plugin:
-    name: Plugin
+  plugins:
+    name: Plugins
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -28,10 +28,14 @@ jobs:
           node-version: 24
       - name: Install Claude Code
         run: npm install --global @anthropic-ai/claude-code@2.1.296
-      - name: Validate the plugin
-        run: claude plugin validate .
-      - name: Check the skills
-        run: .github/scripts/check-skills.sh
+      - name: Validate the marketplace and the plugins
+        run: |
+          claude plugin validate .
+          for plugin in plugins/*/; do
+            claude plugin validate "$plugin"
+          done
+      - name: Check the plugins
+        run: .github/scripts/check-plugins.sh
 
   secrets:
     name: Secrets
