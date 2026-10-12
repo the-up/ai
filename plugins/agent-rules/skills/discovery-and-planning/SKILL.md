@@ -1,11 +1,11 @@
 ---
 name: discovery-and-planning
-description: "Reviewing the agent instructions, skills, rules, hooks, architecture, package management, tests, lint and CI in the clone; reading related tasks, PRs and the Git history; and breaking the task into verifiable steps. Load before starting implementation."
+description: "Reviewing the agent instructions, skills, rules, hooks, architecture, package management, tests, lint and CI in the worktree; reading related tasks, PRs and the Git history; and breaking the task into verifiable steps. Load before starting implementation."
 ---
 
 # Discovery and Planning
 
-- In the clone, first review the agent instructions; the skills, rules, and hooks; the architecture, package management, test infrastructure, lint configuration, and CI workflows.
+- In the worktree, first review the agent instructions; the skills, rules, and hooks; the architecture, package management, test infrastructure, lint configuration, and CI workflows.
 - Review related tasks, PRs, and the Git history (`git log`, `git blame`); take earlier decisions into account.
 - Follow the project's standards and agent instructions; report to the user any conflict that these rules can't resolve. If there are no skills, rules, or hooks, prepare them when they're needed.
 - Break the task into steps. For each step, define the scope, the files to touch, the acceptance criteria, and the verification method; define the dependencies and the order between the steps.

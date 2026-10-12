@@ -5,7 +5,7 @@ description: "Core rules for every development task: the user's explicit instruc
 
 # General
 
-- Apply these rules to every development task that requires changes in a repository. For requests that need no changes, such as questions, explanations, and reviews, skip the task, clone, and branch steps.
+- Apply these rules to every development task that requires changes in a repository. For requests that need no changes, such as questions, explanations, and reviews, skip the task, worktree, and branch steps.
 - The user's explicit instructions take precedence over these rules.
 - Run the task from start to finish as a single agent. Unless the user explicitly asks, don't start subagents, delegate work, or run agents in parallel.
 - Resolve missing information from the context and tools first; ask the user only for required information you can't resolve. Never make up information.
