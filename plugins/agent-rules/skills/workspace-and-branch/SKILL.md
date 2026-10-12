@@ -37,4 +37,6 @@ description: "A separate Git worktree for every task, created from the repositor
 
   Before removing the worktree, confirm that the PR is merged and that the worktree has no uncommitted changes, untracked files, commits that aren't in the PR, or stash entries for the task branch. If anything remains, don't remove it, don't use `--force`, and ask the user.
 
+  Leave the worktree before you remove it, so that no shell or session has it as its working directory: on Windows, Git can't delete a folder that a process uses that way, and `git worktree remove` fails and leaves the empty folder behind.
+
 - Git doesn't recommend checking out a repository with submodules in several worktrees. For such a repository, work in a separate clone with the same folder name instead (`git clone --branch <main-branch> <repo-url> <repo>-<TASK-KEY>`), and delete it at the end of the post-merge cleanup after the same checks.
