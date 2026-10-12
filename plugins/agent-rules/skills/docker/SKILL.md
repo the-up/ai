@@ -1,25 +1,37 @@
 ---
 name: docker
-description: "Docker and Docker Compose rules: the .docker/ layout, Compose project names, service naming, env_file, local port choice, conflicts between worktrees, pinned image versions, and removing resources after merge. Load when working with Dockerfiles, Compose, or containers."
+description: "Docker and Docker Compose rules: compose.yml at the repository root, each service's Dockerfile and configuration under .docker/, local and prod stages and Compose files, Compose project names, service naming, env_file, local port choice, conflicts between worktrees, pinned image versions, and removing resources after merge. Load when working with Dockerfiles, Compose, or containers."
 ---
 
 # Docker
 
 - Use Docker when it's needed, especially for local development services.
-- Keep Docker files in this structure; if there's no prod Docker setup, create only the local files. Don't create a folder for a service that has no Dockerfile or configuration files of its own.
+- Keep the Compose file at the repository root as `compose.yml`, so that `docker compose` works there without `-f`. Keep each service's Dockerfile, named `Dockerfile`, and its configuration files in the service's folder under `.docker/`. Don't create a folder for a service that has no Dockerfile or configuration files of its own; use its image in `compose.yml` directly.
 
   ```text
+  compose.yml
+  .dockerignore
   .docker/
-    compose.local.yaml
-    compose.prod.yaml
-    <service>/
-      local.Dockerfile
-      prod.Dockerfile
-      <service configuration files>
+    php/
+      Dockerfile
+      php.ini
+    caddy/
+      Dockerfile
+      Caddyfile
   ```
 
-- Set the Compose project name explicitly with the top-level `name` (for example `<repo>-local`); otherwise the name is derived from the `.docker` folder and projects collide.
-- In a task worktree, before starting Compose, write `COMPOSE_PROJECT_NAME=<worktree-folder>-local` in lowercase to `.docker/.env` (for example `<repo>-<task-key>-local`); Compose rejects uppercase names. Worktrees that use the same name count as the same Compose project: the second worktree recreates the first worktree's containers without a port error.
+- Build a service that has a Dockerfile with the repository root as the build context, so that the image can copy both the application files and the files in its service folder:
+
+  ```yaml
+  services:
+    php:
+      build:
+        context: .
+        dockerfile: .docker/php/Dockerfile
+  ```
+
+- If there's no prod Docker setup, create only what local development needs. If there is one, build the local and prod images from stages of the same Dockerfile (for example `local` and `prod`) selected with `target`, instead of a Dockerfile per environment. If prod also runs with Compose, split the Compose files the way Docker merges them: `compose.yml` for what local and prod share, `compose.override.yml` for the local settings, which `docker compose` adds automatically, and `compose.prod.yml` for the prod settings, applied with `docker compose -f compose.yml -f compose.prod.yml`.
+- Don't set the Compose project name with the top-level `name` or `COMPOSE_PROJECT_NAME`. Compose derives it in lowercase from the name of the folder that contains `compose.yml`, so each worktree gets its own project (for example `<repo>-<task-key>`). With a fixed name, all worktrees of the repository share one Compose project, and the second worktree recreates the first one's containers without a port error.
 - Don't set `container_name`; name services after their function (for example `caddy`, `app`, `db`).
 - Don't define application configuration and secrets with Compose `environment` or Dockerfile `ENV`/`ARG`; provide them from the existing `.env` with `env_file`. If a secret is needed at build time, use a BuildKit secret mount.
 - Use `restart: "no"` for every service locally.
@@ -27,6 +39,6 @@ description: "Docker and Docker Compose rules: the .docker/ layout, Compose proj
 - Start, stop, and remove only your own worktree's Compose project; don't stop or delete the containers, volumes, and networks of other worktrees and projects without approval.
 - Worktrees of the same repository use the same host ports. If a port is taken, tell the user which project or process uses it; if the user approves, stop it (a Compose project with `docker compose -p <project> stop`), then start your own project.
 - During post-merge cleanup, before removing the task worktree, remove the Compose project together with its containers, networks, volumes, and images with `docker compose down --volumes --rmi all --remove-orphans`; also delete the containers and volumes you started outside Compose for the task. The networks of projects that aren't removed fill Docker's address pool, and new Compose projects can't start.
-- Keep `.env*`, `.git`, dependency, and build folders out of the build context with `.dockerignore`.
+- Keep `.env*`, `.git`, dependency, and build folders out of the build context with the `.dockerignore` at the repository root.
 - Use base images with pinned versions, not `latest`; use the same version locally and in prod. In the prod image, use a multi-stage build and a non-root user.
 - Define Compose commands in the project's script mechanism (for example `package.json`, `composer.json`, `Makefile`).
