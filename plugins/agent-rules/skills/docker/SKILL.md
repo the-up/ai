@@ -1,12 +1,12 @@
 ---
 name: docker
-description: "Docker and Docker Compose rules: compose.yml at the repository root, each service's Dockerfile and configuration under .docker/, local and prod stages and Compose files, Compose project names, service naming, env_file, local port choice, conflicts between worktrees, pinned image versions, and removing resources after merge. Load when working with Dockerfiles, Compose, or containers."
+description: "Docker and Docker Compose rules: compose.yml at the repository root, a folder under .docker/ with a Dockerfile for every service, services named after the software they run, local and prod stages and Compose files, Compose project names, env_file, local port choice, conflicts between worktrees, pinned image versions, and removing resources after merge. Load when working with Dockerfiles, Compose, or containers."
 ---
 
 # Docker
 
 - Use Docker when it's needed, especially for local development services.
-- Keep the Compose file at the repository root as `compose.yml`, so that `docker compose` works there without `-f`. Keep each service's Dockerfile, named `Dockerfile`, and its configuration files in the service's folder under `.docker/`. Don't create a folder for a service that has no Dockerfile or configuration files of its own; use its image in `compose.yml` directly.
+- Keep the Compose file at the repository root as `compose.yml`, so that `docker compose` works there without `-f`. Give every service a folder under `.docker/` with the service's name, holding its `Dockerfile` and its configuration files, and build the service from that Dockerfile, even when the Dockerfile only starts from the pinned upstream image (for example `FROM mariadb:10.11.19`). Reference an image with `image:` only when another repository builds and publishes it.
 
   ```text
   compose.yml
@@ -18,9 +18,12 @@ description: "Docker and Docker Compose rules: compose.yml at the repository roo
     caddy/
       Dockerfile
       Caddyfile
+    mariadb/
+      Dockerfile
+      my.cnf
   ```
 
-- Build a service that has a Dockerfile with the repository root as the build context, so that the image can copy both the application files and the files in its service folder:
+- Build every service with the repository root as the build context, so that the image can copy both the application files and the files in its service folder:
 
   ```yaml
   services:
@@ -28,11 +31,15 @@ description: "Docker and Docker Compose rules: compose.yml at the repository roo
       build:
         context: .
         dockerfile: .docker/php/Dockerfile
+    mariadb:
+      build:
+        context: .
+        dockerfile: .docker/mariadb/Dockerfile
   ```
 
 - If there's no prod Docker setup, create only what local development needs. If there is one, build the local and prod images from stages of the same Dockerfile (for example `local` and `prod`) selected with `target`, instead of a Dockerfile per environment. If prod also runs with Compose, split the Compose files the way Docker merges them: `compose.yml` for what local and prod share, `compose.override.yml` for the local settings, which `docker compose` adds automatically, and `compose.prod.yml` for the prod settings, applied with `docker compose -f compose.yml -f compose.prod.yml`.
 - Don't set the Compose project name with the top-level `name` or `COMPOSE_PROJECT_NAME`. Compose derives it in lowercase from the name of the folder that contains `compose.yml`, so each worktree gets its own project (for example `<repo>-<task-key>`). With a fixed name, all worktrees of the repository share one Compose project, and the second worktree recreates the first one's containers without a port error.
-- Don't set `container_name`; name services after their function (for example `caddy`, `app`, `db`).
+- Don't set `container_name`. Name each service after the software it runs, the same as its folder under `.docker/` (for example `php`, `caddy`, `mariadb`, `redis`), not with a generic or invented name such as `app`, `web`, or `db`. When several services run the same software, for example several applications on the same PHP image, name each after its application. Name the service's volumes and env files after it too (for example `mariadb-data`).
 - Don't define application configuration and secrets with Compose `environment` or Dockerfile `ENV`/`ARG`; provide them from the existing `.env` with `env_file`. If a secret is needed at build time, use a BuildKit secret mount.
 - Use `restart: "no"` for every service locally.
 - Choose local host ports from the 10000–32767 range, using values that nothing on the machine listens on and that no other project in the root folder defines; unless it's needed, bind only to `127.0.0.1`. Leave container ports at their defaults.
