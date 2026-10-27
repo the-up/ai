@@ -6,6 +6,7 @@ The `agent-rules` plugin:
 
 - provides each rule as an `agent-rules:<name>` skill,
 - provides two builder subagents, `agent-rules:builder` on Sonnet and `agent-rules:builder-opus` on Opus, each of which builds one task's code and tests for the session that launches it,
+- provides `scripts/watch-updates.sh`, which the Live Updates rule runs through the Monitor tool to watch GitHub, GitLab, Jira, Linear, or ClickUp for new updates,
 - adds the `AGENTS.md` index to the context at the start of every session and after compaction.
 
 ## Installation

@@ -1,19 +1,16 @@
 ---
 name: task-management
-description: "Task management with the project management tool (Jira, Linear, and others) and the Git history: the questions to ask at the start, searching for similar tasks, opening and updating tasks, status changes, the completion comment, and worklogs. Load when starting a development task, opening a PR, and finishing the task."
+description: "Task management with the project management tool and the Git history: choosing the tool from the connected MCP servers and popular tools, live updates, asking for the requester, assignees, reviewers, and accounts when they're needed, searching for similar tasks, opening and updating tasks, status changes, the completion comment, and worklogs. Load when starting a development task, opening a PR, and finishing the task."
 ---
 
 # Task Management
 
 - Use the project management tool and the Git history as the project's knowledge base: keep work, decisions, rationale, and the relationships between tasks traceable there.
-- At the start of every task, before touching code, ask the user in a single message whichever of these hasn't been answered yet:
-  1. Is there a project management tool (Jira, Linear, a custom tool)? If so, which project or board?
-  2. Who made the request; is it someone other than whoami?
-  3. Who should the task and the PR be assigned to?
-  4. Who are the PR reviewers?
-  5. Which account or session should be used for each service in the task (Git hosting, project management, 1Password, and so on)?
-- If the task needs a new service along the way, ask for that account too; never assume an account.
-- If there's a tool, ask for access and connect in the order of preference in the [Services](../services/SKILL.md) rules; if you can't connect, ask the user before continuing without a task.
+- At the start of every task, before touching code, ask which project management tool the work uses and which project or board, unless that's already answered. Ask it as a multiple-choice question: first the project management tools whose MCP servers or connectors are connected in this session, then popular tools such as Jira, Linear, ClickUp, GitHub Issues, and GitLab Issues, and no tool.
+- If there's a tool, ask for access and connect in the order of preference in the [Services](../services/SKILL.md) rules, and ask whether the user wants live updates from it ([Live Updates](../live-updates/SKILL.md)); if you can't connect, ask the user before continuing without a task.
+- Ask who made the request when it isn't clear that it was whoami.
+- When you open the task and the PR, ask who they're assigned to and who reviews the PR, unless that's already answered.
+- When the task first needs a service (Git hosting, project management, 1Password, and so on), ask which account or session to use for it; never assume an account.
 - Read the whole task and its acceptance criteria.
 - Before opening a task, search for similar tasks, including closed and completed ones:
   - If a matching task hasn't been started, don't open a new one; fill in what's missing and work from it.
