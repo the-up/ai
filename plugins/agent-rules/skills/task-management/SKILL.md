@@ -22,6 +22,7 @@ description: "Task management with the project management tool and the Git histo
   - **title:** a short, clear sentence that describes the requested work.
   - **description:** the goal, the scope, and testable acceptance criteria.
   - **label:** a label that fits the type of work.
+  - **priority:** when the tool supports priorities, one of the tool's own values that fits the work's urgency and impact; when that isn't clear, ask the user.
 - Leave the reporter as whoami; if someone else made the request, mention them in the description.
 - When updating an existing task, don't delete requirements or change the reporter.
 - When you start work, record the start time and move the task to the in-development status.
