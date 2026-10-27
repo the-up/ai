@@ -6,7 +6,7 @@ This repository is the `hmtkyn` Claude Code plugin marketplace. Each plugin live
 
 | Plugin | ID | Description |
 | :- | :- | :- |
-| [Agent Rules](plugins/agent-rules) | `agent-rules@hmtkyn` | Development rules for AI coding agents as skills, with the rule index added to every session |
+| [Agent Rules](plugins/agent-rules) | `agent-rules@hmtkyn` | Development rules for AI coding agents as skills, with the rule index added to every session and builder subagents that build ready tasks at the same time |
 
 ## Installation
 
