@@ -28,3 +28,5 @@ The plugin also has two builder subagents, `agent-rules:builder` and `agent-rule
 20. [Commits](skills/commits/SKILL.md)
 21. [PRs, Merging, and Repository Settings](skills/pull-requests-and-merge/SKILL.md)
 22. [Completion](skills/completion/SKILL.md)
+
+The [Machine Setup](skills/machine-setup/SKILL.md) rules aren't part of the task workflow: load them when you set up a computer or when something they cover is missing.
