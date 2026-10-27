@@ -27,6 +27,13 @@ claude plugin install agent-rules@hmtkyn
 
 Because the repository is private, Claude Code clones it with your Git credentials, such as the ones `gh auth setup-git` stores. To keep the plugins updated, go to `/plugin` > **Marketplaces** > `hmtkyn` and select **Enable auto-update**.
 
+## Set up a new computer
+
+1. Install Claude Code and sign in.
+2. Install the 1Password app on macOS, Windows, or Linux, sign in to your accounts, and turn on the CLI integration and the SSH agent under **Settings > Developer**.
+3. Get the plugins: through the claude.ai account, or on the device after `gh auth login` and `gh auth setup-git`, as [Installation](#installation) describes.
+4. Ask Claude to set up the computer. The Agent Rules plugin's Machine Setup rule installs the CLIs, writes the Claude Code settings, builds the SSH config from the SSH Key items in 1Password, sets the Git identities, and clones the repositories you name.
+
 ## Versioning
 
 The plugins deliberately have no `version` field: Claude Code uses the commit SHA as the version, so every commit on the default branch reaches users through automatic updates. That's why `claude plugin validate` warns that no version is specified, and why CI runs it without `--strict`.
