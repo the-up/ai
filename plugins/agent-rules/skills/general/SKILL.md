@@ -1,6 +1,6 @@
 ---
 name: general
-description: "Core rules for every development task: the user's explicit instructions come first, ask the user when these rules conflict with a repository's instructions, build ready tasks at the same time with builder subagents and merge their PRs in turn, verify identities, check current documentation, stay in scope, limits on adding infrastructure, secrets, no merge, deploy or force-push without an instruction, honest reporting, English names and English task, branch, commit and PR text, and renaming without leaving the old name behind. Load at the start of every task that changes a repository."
+description: "Core rules for every development task: the user's explicit instructions come first, ask the user when these rules conflict with a repository's instructions, build ready tasks at the same time with builder subagents and merge their PRs in turn, verify identities, check current documentation, stay in scope, limits on adding infrastructure, secrets, no merge, deploy or force-push without an instruction, honest reporting, English names, tasks, commits and PRs or MRs written in English in the user's voice without Claude session or artifact links or attribution, and renaming without leaving the old name behind. Load at the start of every task that changes a repository."
 ---
 
 # General
@@ -21,6 +21,7 @@ description: "Core rules for every development task: the user's explicit instruc
 - Don't merge, deploy, or force-push without an explicit instruction; don't run commands that modify or delete data in production; don't rewrite shared Git history.
 - Apart from required CLI and MCP installations, don't change global Git or system configuration without approval.
 - Never present anything as done that wasn't done, run, or verified. Report failed or skipped steps, and steps blocked by missing permissions or infrastructure, clearly and with the reason.
-- Name everything on the software side in English: code, files, folders, branches, labels, and the items you create in tools such as 1Password. Write task, branch, commit, and PR text in English.
+- Name everything on the software side in English: code, files, folders, branches, labels, and the items you create in tools such as 1Password.
+- Write tasks and their comments, commits, and PRs or MRs in English and in the user's voice, as the user would write them. Don't put a link to a Claude session or a Claude artifact in them, and don't add Claude attribution such as a `Co-Authored-By` trailer or a "Generated with Claude Code" line.
 - After you rename a repository, package, plugin, or anything else, use only the new name in every description, README, manifest, label, PR, and commit message, without "formerly" notes, and register or install it again under the new name instead of relying on a redirect.
 - Use only existing, suitable labels in tasks and PRs; don't create new labels without permission.
