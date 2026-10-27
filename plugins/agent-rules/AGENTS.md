@@ -4,6 +4,8 @@ Read all of the following rules before you start a task; they apply together, an
 
 Each rule is also a skill in the `agent-rules` plugin, named after its folder (for example `agent-rules:general` for `skills/general/SKILL.md`). When the plugin is installed, load the rules as skills.
 
+The plugin also has two builder subagents, `agent-rules:builder` and `agent-rules:builder-opus`. Each one builds the code and tests of one task in the worktree it's given, for the session that launches it; the [General](skills/general/SKILL.md) rules say when to use them.
+
 1. [General](skills/general/SKILL.md)
 2. [Services](skills/services/SKILL.md)
 3. [Task Management](skills/task-management/SKILL.md)

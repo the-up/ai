@@ -1,10 +1,11 @@
 # Agent Rules
 
-Development rules for AI coding agents. [AGENTS.md](AGENTS.md) lists the rules in workflow order, and each rule lives in `skills/<name>/SKILL.md`.
+Development rules for AI coding agents. [AGENTS.md](AGENTS.md) lists the rules in workflow order, and each rule lives in `skills/<name>/SKILL.md`. The builder subagents live in `agents/`.
 
 The `agent-rules` plugin:
 
 - provides each rule as an `agent-rules:<name>` skill,
+- provides two builder subagents, `agent-rules:builder` on Sonnet and `agent-rules:builder-opus` on Opus, each of which builds one task's code and tests for the session that launches it,
 - adds the `AGENTS.md` index to the context at the start of every session and after compaction.
 
 ## Installation

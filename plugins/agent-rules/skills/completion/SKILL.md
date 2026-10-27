@@ -5,6 +5,6 @@ description: "Finishing a task: a final review of the whole diff; confirming the
 
 # Completion
 
-- Review the whole change as a single diff; leave no unnecessary files, debug output, comments, secrets, or out-of-scope changes.
-- Confirm that the applicable branch, test, lint, commit, PR, post-merge cleanup, task, worklog, and status steps are actually done.
-- In the final reply, briefly report the change, the verification results, the branch name, the PR and task links, the actual time logged, and any blockers.
+- Review each task's whole change as a single diff, the code its builder wrote included; leave no unnecessary files, debug output, comments, secrets, or out-of-scope changes.
+- Confirm for each task that the applicable branch, test, lint, commit, PR, post-merge cleanup, task, worklog, and status steps are actually done.
+- In the final reply, briefly report for each task the change, the verification results, the branch name, the PR and task links, the actual time logged, and any blockers.
