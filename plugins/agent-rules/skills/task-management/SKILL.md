@@ -1,6 +1,6 @@
 ---
 name: task-management
-description: "Task management with the project management tool and the Git history: choosing the tool from the connected MCP servers and popular tools, live updates, asking for the requester, assignees, reviewers, and accounts when they're needed, searching for similar tasks, opening and updating tasks, status changes, the completion comment, and worklogs. Load when starting a development task, opening a PR, and finishing the task."
+description: "Task management with the project management tool and the Git history: choosing the tool from the connected MCP servers and popular tools, live updates, asking for the requester, assignees, reviewers, and accounts when they're needed, searching for similar tasks in every status, opening and updating tasks, status changes, the completion comment, and worklogs. Load when starting a development task, opening a PR, and finishing the task."
 ---
 
 # Task Management
@@ -12,9 +12,11 @@ description: "Task management with the project management tool and the Git histo
 - When you open the task and the PR, ask who they're assigned to and who reviews the PR, unless that's already answered.
 - When the task first needs a service (Git hosting, project management, 1Password, and so on), ask which account or session to use for it; never assume an account.
 - Read the whole task and its acceptance criteria.
-- Before opening a task, search for similar tasks, including closed and completed ones:
-  - If a matching task hasn't been started, don't open a new one; fill in what's missing and work from it.
-  - If a matching task has been started or is assigned to someone else, ask the user.
+- Before opening a task, search for similar tasks in every status, not only the open ones but also done, closed, cancelled, and archived ones:
+  - Many tools hide closed or archived tasks by default, so turn those filters off (for example `gh issue list --state all`, `glab issue list --all`, Jira JQL without a status or resolution condition, `includeArchived: true` in Linear, and `include_closed=true` in ClickUp).
+  - If a matching task is still open and hasn't been started, don't open a new one; fill in what's missing and work from it.
+  - If a matching task is still open and has been started or is assigned to someone else, ask the user.
+  - If a matching task was closed without being done (for example cancelled or won't do), ask the user.
   - If the work relates to a completed task, open a new task and link it to that one.
   - If nothing matches, open a new task.
 - Don't use sub-tasks. Link tasks only when you're sure, with a suitable link type the tool offers (for example relates to, blocks, duplicates).
