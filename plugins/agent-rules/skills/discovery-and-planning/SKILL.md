@@ -6,7 +6,7 @@ description: "Reviewing the agent instructions, skills, rules, hooks, architectu
 # Discovery and Planning
 
 - In the worktree, first review the agent instructions; the skills, rules, and hooks; the architecture, package management, test infrastructure, lint configuration, and CI workflows.
-- Review related tasks, PRs, and the Git history (`git log`, `git blame`); take earlier decisions into account.
+- Review related tasks and PRs in every status, not only the open ones, and the Git history (`git log`, `git blame`); take earlier decisions into account.
 - Follow the project's standards and agent instructions; report to the user any conflict that these rules can't resolve. If there are no skills, rules, or hooks, prepare them when they're needed.
 - Break the task into steps. For each step, define the scope, the files to touch, the acceptance criteria, and the verification method; define the dependencies and the order between the steps.
 - Carry out the steps in order. If the plan needs to change, state the reason and the impact, and update the plan.
