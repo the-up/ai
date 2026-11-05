@@ -1,6 +1,6 @@
 ---
 name: project-profile
-description: "The project's profile before any topic rule: its type (an e-commerce storefront, a SaaS product, a content site, an internal tool, an API, a mobile app, a library, and so on), its audiences, its public and signed-in surfaces, its constraints, and its stack, read from the repository or confirmed with the user, and which topic rules apply to it. Load at the start of every task, before the topic rules."
+description: "The project's profile before any topic rule: its type (an e-commerce storefront, a SaaS product, a content site, an internal tool, an API, a mobile app, a library, and so on), its audiences, its public and signed-in surfaces, its constraints, its stack, and its feature flag system, read from the repository or confirmed with the user, and which topic rules apply to it. Load at the start of every task, before the topic rules."
 ---
 
 # Project Profile
@@ -12,7 +12,9 @@ description: "The project's profile before any topic rule: its type (an e-commer
   - **Surfaces:** which pages or endpoints are public and meant to be found through search or shared as links, and which sit behind a sign-in.
   - **Constraints:** personal or payment data and the regulations that come with it (for example KVKK, GDPR, or PCI DSS), the markets and languages, the devices and networks of the audience, and the expected traffic.
   - **Stack:** the languages, the frameworks, the rendering model, and where the project runs.
+  - **Feature flags:** where the project's flag values live (configuration, the application's database, or a remote flag service), where its flag catalog is, and who switches flags in each stage. When the project has no flag system, recommend one as the [Feature Flags](../feature-flags/SKILL.md) rules describe.
 - Apply the topic rules by the profile:
+  - **Every project:** the Feature Flags rules for every new feature or domain, with the flag system that fits the profile.
   - **Public pages that need search traffic or link previews**, as on a storefront, a content or marketing site, or a SaaS product's marketing pages: the [Public Pages](../public-pages/SKILL.md) rules, server rendering for every audience, as the [Rendering](../rendering/SKILL.md) rules describe, and the [Web Performance](../web-performance/SKILL.md) rules.
   - **Screens behind a sign-in**, as in a SaaS app or an internal tool: `noindex`, no SEO work, the rendering the framework recommends for interactive screens, and the Web Performance rules for navigation and interaction.
   - **Internal tools:** no consent banner unless they track people, and server-side authorization for every action, as the [Security](../security/SKILL.md) rules require.
