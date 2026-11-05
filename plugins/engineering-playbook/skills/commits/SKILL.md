@@ -9,7 +9,7 @@ description: "Commit message rules: the header format (task key and imperative s
   - **TASK-KEY:** required when there's a task; the key from the project management tool (for example `PROJ-123`). Jira, GitHub, and GitLab link the commit, branch, and PR to the task by this key.
   - **Subject:** imperative mood, starts with a capital letter, no trailing period, and describes what the change does.
 - Separate the body and the footers with a blank line each, and wrap lines at 100 characters. In the body, explain what changed and why, not how; skip the body when the header is enough.
-- Write footers as `Token: value`: `BREAKING CHANGE: <description>` for a backward-incompatible change, `Refs: <additional-task-key>`, and trailers that tools require, such as `Co-Authored-By:`.
+- Write footers as `Token: value`: `BREAKING CHANGE: <description>` for a backward-incompatible change, `Refs: <additional-task-key>`, and trailers that the repository's tools require, such as `Signed-off-by:`. Never add Claude attribution, as the [Core Rules](../core-rules/SKILL.md) say.
 - For a revert, use the message Git generates: the header `Revert "<reverted header>"` and the body `This reverts commit <hash>.`
 - Each commit contains one logical change.
 - If the repository uses another format for commits, branches, or PR titles (for example Conventional Commits), follow it and propose the switch as separate work.
