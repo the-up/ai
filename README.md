@@ -1,38 +1,44 @@
-# Claude Code Plugins by hmtkyn
+# Engineering Playbook
 
-This repository is the `hmtkyn` Claude Code plugin marketplace. Each plugin lives in its own folder under `plugins/`, and [`marketplace.json`](.claude-plugin/marketplace.json) lists it by name. A plugin's ID is its name followed by the marketplace name, such as `agent-rules@hmtkyn`.
+This repository is the `engineering-playbook` Claude Code plugin marketplace. Each plugin lives in its own folder under `plugins/`, and [`marketplace.json`](.claude-plugin/marketplace.json) lists it by name. A plugin's ID is its name followed by the marketplace name, such as `engineering-playbook@engineering-playbook`.
 
 ## Plugins
 
 | Plugin | ID | Description |
 | :- | :- | :- |
-| [Agent Rules](plugins/agent-rules) | `agent-rules@hmtkyn` | Development rules for AI coding agents as skills, with the rule index added to every session and builder subagents that build ready tasks at the same time |
+| [Engineering Playbook](plugins/engineering-playbook) | `engineering-playbook@engineering-playbook` | Development rules for AI coding agents as skills, with the rule index added to every session and builder subagents that build ready tasks at the same time |
+
+## Access
+
+The repository is private. The members of the [the-up](https://github.com/the-up) organization can read it, and other GitHub accounts get read access as collaborators. The Claude GitHub App is installed on the organization for all of its repositories, so it can read this one.
 
 ## Installation
 
 ### With a claude.ai account
 
-1. On claude.ai, go to **Customize > Plugins > Add > Add marketplace** and add `hmtkyn/claude-plugins`. The repository is private, so connect your GitHub account and give the Claude GitHub App access to it.
+1. On claude.ai, go to **Customize > Plugins > Add > Add marketplace** and add `the-up/engineering-playbook`. When the dialog asks, connect a GitHub account that can read the repository.
 2. Turn on **Sync automatically** for the marketplace.
-3. Add the plugins you want.
+3. Add the Engineering Playbook plugin.
 
-Each plugin reaches Claude Code sessions on every device signed in with the same account as `<plugin>@synced`, such as `agent-rules@synced`. Claude Code syncs plugins in the background each time it starts; to use an update in a session that's already open, run `/reload-plugins`.
+Do this once in every claude.ai account you use. The plugin then reaches Claude Code on every device signed in with that account as `engineering-playbook@synced`. Claude Code syncs plugins in the background each time it starts; to use an update in a session that's already open, run `/reload-plugins`.
 
 ### On a single device
 
 ```bash
-claude plugin marketplace add https://github.com/hmtkyn/claude-plugins.git
-claude plugin install agent-rules@hmtkyn
+claude plugin marketplace add the-up/engineering-playbook
+claude plugin install engineering-playbook@engineering-playbook
 ```
 
-Because the repository is private, Claude Code clones it with your Git credentials, such as the ones `gh auth setup-git` stores. To keep the plugins updated, go to `/plugin` > **Marketplaces** > `hmtkyn` and select **Enable auto-update**.
+A marketplace belongs to the device, not to a claude.ai account, so the plugin loads with every account you sign in with on that device. Claude Code clones the private repository with a GitHub account that can read it: over SSH with a key in your SSH agent, such as the 1Password SSH agent, or over HTTPS with the Git credentials that `gh auth setup-git` stores. To keep the plugin updated, go to `/plugin` > **Marketplaces** > `engineering-playbook` and select **Enable auto-update**.
+
+When the plugin also arrives from the claude.ai account, Claude Code loads the device's copy and reports the synced copy as not loaded.
 
 ## Set up a new computer
 
 1. Install Claude Code and sign in.
 2. Install the 1Password app on macOS, Windows, or Linux, sign in to your accounts, and turn on the CLI integration and the SSH agent under **Settings > Developer**.
-3. Get the plugins: through the claude.ai account, or on the device after `gh auth login` and `gh auth setup-git`, as [Installation](#installation) describes.
-4. Ask Claude to set up the computer. The Agent Rules plugin's Machine Setup rule installs the CLIs, writes the Claude Code settings, builds the SSH config from the SSH Key items in 1Password, sets the Git identities, and clones the repositories you name.
+3. Get the plugin: through the claude.ai account, or on the device with an SSH key or Git credentials that can read the repository, as [Installation](#installation) describes.
+4. Ask Claude to set up the computer. The Engineering Playbook's Machine Setup rule installs the CLIs, writes the Claude Code settings, builds the SSH config from the SSH Key items in 1Password, sets the Git identities, and clones the repositories you name.
 
 ## Versioning
 
@@ -52,7 +58,7 @@ The plugins deliberately have no `version` field: Claude Code uses the commit SH
 - [`check-plugins.sh`](.github/scripts/check-plugins.sh) checks that each folder under `plugins/` has a manifest with the folder's name and a marketplace entry with the source `./plugins/<name>`, and that every relative marketplace source exists. It checks that each skill's `name` matches its folder and that its `description` is a single line of at most 1,024 characters without `<` or `>`, which the claude.ai sync treats as XML tags. For a plugin with an `AGENTS.md`, it also checks that the file links every skill and stays within the 10,000-character limit for hook output. Finally, it checks that relative links resolve.
 - gitleaks scans the Git history for secrets.
 
-On pull requests, [`check-pull-request.sh`](.github/scripts/check-pull-request.sh) also checks the title, branch name, and commit headers against the [commit](plugins/agent-rules/skills/commits/SKILL.md) and [branch](plugins/agent-rules/skills/workspace-and-branch/SKILL.md) rules.
+On pull requests, [`check-pull-request.sh`](.github/scripts/check-pull-request.sh) also checks the title, branch name, and commit headers against the [commit](plugins/engineering-playbook/skills/commits/SKILL.md) and [branch](plugins/engineering-playbook/skills/worktrees-and-branches/SKILL.md) rules.
 
 Run the first two checks locally before you push:
 
