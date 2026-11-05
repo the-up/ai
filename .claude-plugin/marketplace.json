@@ -1,10 +1,10 @@
 {
-  "name": "engineering-playbook",
+  "name": "up-solutions-plugins",
   "owner": {
-    "name": "hmtkyn",
-    "url": "https://github.com/hmtkyn"
+    "name": "Up Solutions",
+    "url": "https://github.com/the-up"
   },
-  "description": "The Engineering Playbook plugin by hmtkyn",
+  "description": "Claude Code plugins by Up Solutions for the members of its organization",
   "plugins": [
     {
       "name": "engineering-playbook",

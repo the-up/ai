@@ -1,4 +1,4 @@
-# Engineering Playbook
+# Up Solutions Engineering Playbook
 
 The workflow rules apply to every task, in this order. The topic rules apply when the project's profile and the files you change call for them; the [Project Profile](skills/project-profile/SKILL.md) rules say which ones.
 

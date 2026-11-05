@@ -1,6 +1,6 @@
-# Engineering Playbook
+# Up Solutions Engineering Playbook
 
-Development rules and practices for AI coding agents. [AGENTS.md](AGENTS.md) lists the workflow rules in order and the topic rules that apply by each project's profile; each rule lives in `skills/<name>/SKILL.md`. The builder subagents live in `agents/`.
+Up Solutions' development rules and practices for AI coding agents, for the members of the Up Solutions organization. [AGENTS.md](AGENTS.md) lists the workflow rules in order and the topic rules that apply by each project's profile; each rule lives in `skills/<name>/SKILL.md`. The builder subagents live in `agents/`.
 
 The `engineering-playbook` plugin:
 
@@ -20,7 +20,7 @@ The topic rules draw on experience and on these write-ups:
 In a Claude Code session, add the marketplace and install the plugin in one step:
 
 ```text
-/plugin install engineering-playbook --marketplace the-up/engineering-playbook
+/plugin install engineering-playbook --marketplace the-up/up-solutions-plugins
 ```
 
 For the other ways to install it, including through claude.ai, see the [marketplace README](../../README.md#installation).
