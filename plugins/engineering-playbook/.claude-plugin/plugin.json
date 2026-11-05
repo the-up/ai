@@ -1,0 +1,12 @@
+{
+  "name": "engineering-playbook",
+  "displayName": "Engineering Playbook",
+  "description": "Development rules for AI coding agents as skills, with the rule index added to every session and builder subagents that build ready tasks at the same time",
+  "author": {
+    "name": "hmtkyn",
+    "url": "https://github.com/hmtkyn"
+  },
+  "homepage": "https://github.com/the-up/engineering-playbook/tree/main/plugins/engineering-playbook#readme",
+  "repository": "https://github.com/the-up/engineering-playbook",
+  "keywords": ["agents-md", "coding-guidelines", "developer-workflow"]
+}

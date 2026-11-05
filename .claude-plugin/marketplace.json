@@ -1,14 +1,14 @@
 {
-  "name": "hmtkyn",
+  "name": "engineering-playbook",
   "owner": {
     "name": "hmtkyn",
     "url": "https://github.com/hmtkyn"
   },
-  "description": "Claude Code plugins by hmtkyn",
+  "description": "The Engineering Playbook plugin by hmtkyn",
   "plugins": [
     {
-      "name": "agent-rules",
-      "source": "./plugins/agent-rules"
+      "name": "engineering-playbook",
+      "source": "./plugins/engineering-playbook"
     }
   ]
 }
