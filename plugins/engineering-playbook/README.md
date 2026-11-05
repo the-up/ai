@@ -1,6 +1,6 @@
 # Engineering Playbook
 
-Development rules for AI coding agents. [AGENTS.md](AGENTS.md) lists the rules in workflow order, and each rule lives in `skills/<name>/SKILL.md`. The builder subagents live in `agents/`.
+Development rules for AI coding agents. [AGENTS.md](AGENTS.md) lists the workflow rules in order and the topic rules that apply by each project's profile; each rule lives in `skills/<name>/SKILL.md`. The builder subagents live in `agents/`.
 
 The `engineering-playbook` plugin:
 

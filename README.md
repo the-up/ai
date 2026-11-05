@@ -6,7 +6,7 @@ This repository is the `engineering-playbook` Claude Code plugin marketplace. Ea
 
 | Plugin | ID | Description |
 | :- | :- | :- |
-| [Engineering Playbook](plugins/engineering-playbook) | `engineering-playbook@engineering-playbook` | Development rules for AI coding agents as skills, with the rule index added to every session and builder subagents that build ready tasks at the same time |
+| [Engineering Playbook](plugins/engineering-playbook) | `engineering-playbook@engineering-playbook` | Development rules for AI coding agents as skills, applied by each project's profile, with the rule index added to every session and builder subagents that build ready tasks at the same time |
 
 ## Access
 
