@@ -13,8 +13,8 @@ description: "The project's profile before any topic rule: its type (an e-commer
   - **Constraints:** personal or payment data and the regulations that come with it (for example KVKK, GDPR, or PCI DSS), the markets and languages, the devices and networks of the audience, and the expected traffic.
   - **Stack:** the languages, the frameworks, the rendering model, and where the project runs.
 - Apply the topic rules by the profile:
-  - **Public pages that need search traffic or link previews**, as on a storefront, a content or marketing site, or a SaaS product's marketing pages: the [Public Pages](../public-pages/SKILL.md) rules, and server rendering for every audience, as the [Rendering](../rendering/SKILL.md) rules describe.
-  - **Screens behind a sign-in**, as in a SaaS app or an internal tool: `noindex`, no SEO work, and the rendering the framework recommends for interactive screens.
+  - **Public pages that need search traffic or link previews**, as on a storefront, a content or marketing site, or a SaaS product's marketing pages: the [Public Pages](../public-pages/SKILL.md) rules, server rendering for every audience, as the [Rendering](../rendering/SKILL.md) rules describe, and the [Web Performance](../web-performance/SKILL.md) rules.
+  - **Screens behind a sign-in**, as in a SaaS app or an internal tool: `noindex`, no SEO work, the rendering the framework recommends for interactive screens, and the Web Performance rules for navigation and interaction.
   - **Internal tools:** no consent banner unless they track people, and server-side authorization for every action, as the [Security](../security/SKILL.md) rules require.
   - **APIs and backend services:** the Security, [State and Events](../state-and-events/SKILL.md), and [Architecture and Code](../architecture-and-code/SKILL.md) rules; the [UI](../ui/SKILL.md), Rendering, and Public Pages rules don't apply.
   - **Mobile apps:** the UI rules where the platform allows them, and the account deletion, privacy, and support requirements in the Public Pages rules; no SEO work.

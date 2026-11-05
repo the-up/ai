@@ -1,7 +1,7 @@
 {
   "name": "engineering-playbook",
   "displayName": "Engineering Playbook",
-  "description": "Development rules for AI coding agents as skills, applied by each project's profile, with the rule index added to every session and builder subagents that build ready tasks at the same time",
+  "description": "Development rules and practices for AI coding agents as skills, applied by each project's profile, with the rule index added to every session and builder subagents that build ready tasks at the same time",
   "author": {
     "name": "hmtkyn",
     "url": "https://github.com/hmtkyn"
