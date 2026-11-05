@@ -13,11 +13,10 @@ description: "Setting up a new macOS, Windows, or Linux computer so that nothing
   - Windows: `winget` for Git for Windows, `gh`, `glab`, and `jq`; Git Bash from Git for Windows is the shell that Claude Code's Bash tool and the plugin's scripts need. Install the 1Password CLI beta from 1Password's release page into `C:\Program Files\1Password CLI` on the system `PATH`, because `winget` carries only the stable release, after `Get-AuthenticodeSignature` shows the subject `CN=Agilebits`.
   - Linux (Ubuntu): `apt` for Git and `jq`, the GitHub CLI's own apt repository for `gh`, the `.deb` from GitLab's release page for `glab`, and 1Password's apt repository on its beta channel for the 1Password CLI, with 1Password's signing key added to the keyring before the first install.
 - The user installs the 1Password desktop app (on Ubuntu from 1Password's apt repository), signs in to every account in it, and turns on the CLI integration and the SSH agent under Settings › Developer. On Windows, the user also stops and disables the OpenSSH Authentication Agent service, so that 1Password can take over its named pipe. Set up the 1Password MCP server as 1Password's documentation describes for that operating system, add it to Claude Code at user scope, and confirm that `op account list` shows every account.
-- Sign in to each Git hosting account with its CLI (`gh auth login`, `glab auth login`), run `gh auth setup-git`, and use HTTPS for private plugin marketplaces so that Claude Code clones them with those credentials.
+- Sign in to each Git hosting account with its CLI (`gh auth login`, `glab auth login`), and run `gh auth setup-git`. Claude Code clones a private plugin marketplace over SSH with a key in the SSH agent, or over HTTPS with these credentials.
 - Merge these into `~/.claude/settings.json` without removing keys the file already has:
   - `"attribution": false`;
-  - each plugin marketplace the user names, with `autoUpdate` on, and its plugins enabled;
-  - `false` for a plugin that also arrives as `<plugin>@synced` from the claude.ai account, so that it loads only once;
+  - each plugin marketplace the user names, with `autoUpdate` on, and its plugins enabled; when a plugin also arrives as `<plugin>@synced` from the claude.ai account, Claude Code loads this copy and leaves the synced one unloaded;
   - the permission mode, model, and effort level the user asks for.
 - Point SSH at the 1Password agent:
   - macOS: `IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"`.
