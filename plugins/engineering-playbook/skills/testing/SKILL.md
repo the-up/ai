@@ -1,6 +1,6 @@
 ---
 name: testing
-description: "Testing rules: TDD, regression tests, the existing test infrastructure, choosing the test level, edge and error cases, deterministic tests, browsers and screen widths. Load when writing tests or code that changes behavior."
+description: "Testing rules: TDD, regression tests, the existing test infrastructure, choosing the test level, edge and error cases, deterministic tests, browsers and screen widths, ported behavior, and generated output. Load when writing tests or code that changes behavior."
 ---
 
 # Testing
@@ -11,3 +11,5 @@ description: "Testing rules: TDD, regression tests, the existing test infrastruc
 - Besides the normal flow, test edge cases, error scenarios, and the scenarios in the [Security](../security/SKILL.md) rules.
 - Write deterministic tests; don't make them depend on time, execution order, or real external services.
 - Test the UI in the browsers the project supports and at least at mobile, tablet, and desktop widths.
+- When you replace a system, pin each behavior you port with a test that names the system it came from.
+- Check generated output, such as images or documents, with record-and-replay tests against committed baselines; when you replace the code that produces it, compare the new output with the old one.

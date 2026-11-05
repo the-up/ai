@@ -33,6 +33,8 @@ The plugin also has two builder subagents, `engineering-playbook:builder` and `e
 - [State and Events](skills/state-and-events/SKILL.md)
 - [Security](skills/security/SKILL.md), for every code change
 - [Public Pages](skills/public-pages/SKILL.md)
+- [Web Performance](skills/web-performance/SKILL.md)
+- [Rewrites and Rollouts](skills/rewrites-and-rollouts/SKILL.md)
 - [Testing](skills/testing/SKILL.md), for every change in behavior
 - [Code Comments](skills/code-comments/SKILL.md), for every change to code or configuration
 

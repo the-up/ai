@@ -1,6 +1,6 @@
 ---
 name: architecture-and-code
-description: "Architecture and code rules: existing layer and module boundaries, where business logic lives, reuse, error handling, structured logging, reversible migrations, N+1 queries, translation files, UTC time, money amounts, dependency choice, Node.js and pnpm. Load when writing code or adding dependencies."
+description: "Architecture and code rules: existing layer and module boundaries, where business logic lives, reuse, named exports without barrel files, error handling, structured logging, reversible migrations, N+1 queries, translation files, UTC time, money amounts, dependency choice, Node.js and pnpm. Load when writing code or adding dependencies."
 ---
 
 # Architecture and Code
@@ -9,6 +9,7 @@ description: "Architecture and code rules: existing layer and module boundaries,
 - Keep business rules in the project's business logic layer; don't move them into controllers or views.
 - Before building a new structure, evaluate the existing components, services, utilities, and domain models; reuse them when they fit. Write new code to be reusable.
 - Reduce duplication; don't add abstractions or layers for hypothetical needs.
+- In JavaScript and TypeScript projects without a convention of their own, use named exports and import each module from its own file, not through barrel files that re-export a folder.
 - Keep the existing technology and UI standards.
 - Handle error cases and backward compatibility; don't swallow errors silently.
 - Record errors and important events with structured logs that can be correlated by request ID.
