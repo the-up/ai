@@ -1,43 +1,43 @@
-# Engineering Playbook
+# Up Solutions Plugins
 
-This repository is the `engineering-playbook` Claude Code plugin marketplace. Each plugin lives in its own folder under `plugins/`, and [`marketplace.json`](.claude-plugin/marketplace.json) lists it by name. A plugin's ID is its name followed by the marketplace name, such as `engineering-playbook@engineering-playbook`.
+This repository is the `up-solutions-plugins` Claude Code plugin marketplace of [Up Solutions](https://up-solutions.net/en). Its plugins are for the members of the Up Solutions organization, `the-up` on GitHub. Each plugin lives in its own folder under `plugins/`, and [`marketplace.json`](.claude-plugin/marketplace.json) lists it by name. A plugin's ID is its name followed by the marketplace name, such as `engineering-playbook@up-solutions-plugins`.
 
 ## Plugins
 
 | Plugin | ID | Description |
 | :- | :- | :- |
-| [Engineering Playbook](plugins/engineering-playbook) | `engineering-playbook@engineering-playbook` | Development rules and practices for AI coding agents as skills, applied by each project's profile, with the rule index added to every session and builder subagents that build ready tasks at the same time |
+| [Up Solutions Engineering Playbook](plugins/engineering-playbook) | `engineering-playbook@up-solutions-plugins` | Development rules and practices for AI coding agents as skills, applied by each project's profile, with the rule index added to every session and builder subagents that build ready tasks at the same time |
 
 ## Access
 
-The repository is private. The members of the [the-up](https://github.com/the-up) organization can read it, and other GitHub accounts get read access as collaborators. The Claude GitHub App is installed on the organization for all of its repositories, so it can read this one.
+The repository is private to Up Solutions. The members of the [the-up](https://github.com/the-up) organization can read it, and a member's other GitHub accounts, such as a work account at another company, get read access as outside collaborators. The Claude GitHub App is installed on the organization for all of its repositories, so it can read this one.
 
 ## Installation
 
 ### With a claude.ai account
 
-1. On claude.ai, go to **Customize > Plugins > Add > Add marketplace** and add `the-up/engineering-playbook`. When the dialog asks, connect a GitHub account that can read the repository.
+1. On claude.ai, go to **Customize > Plugins > Add > Add marketplace** and add `the-up/up-solutions-plugins`. When the dialog asks, connect a GitHub account that can read the repository.
 2. Turn on **Sync automatically** for the marketplace.
-3. Add the Engineering Playbook plugin.
+3. Add the plugins you need, such as the Up Solutions Engineering Playbook.
 
-Do this once in every claude.ai account you use. The plugin then reaches Claude Code on every device signed in with that account as `engineering-playbook@synced`. Claude Code syncs plugins in the background each time it starts; to use an update in a session that's already open, run `/reload-plugins`.
+Do this once in every claude.ai account you use. Each plugin then reaches Claude Code on every device signed in with that account as `<plugin>@synced`, such as `engineering-playbook@synced`. Claude Code syncs plugins in the background each time it starts; to use an update in a session that's already open, run `/reload-plugins`.
 
 ### On a single device
 
 ```bash
-claude plugin marketplace add the-up/engineering-playbook
-claude plugin install engineering-playbook@engineering-playbook
+claude plugin marketplace add the-up/up-solutions-plugins
+claude plugin install engineering-playbook@up-solutions-plugins
 ```
 
-A marketplace belongs to the device, not to a claude.ai account, so the plugin loads with every account you sign in with on that device. Claude Code clones the private repository with a GitHub account that can read it: over SSH with a key in your SSH agent, such as the 1Password SSH agent, or over HTTPS with the Git credentials that `gh auth setup-git` stores. To keep the plugin updated, go to `/plugin` > **Marketplaces** > `engineering-playbook` and select **Enable auto-update**.
+A marketplace belongs to the device, not to a claude.ai account, so its plugins load with every account you sign in with on that device. Claude Code clones the private repository with a GitHub account that can read it: over SSH with a key in your SSH agent, such as the 1Password SSH agent, or over HTTPS with the Git credentials that `gh auth setup-git` stores. To keep the plugins updated, go to `/plugin` > **Marketplaces** > `up-solutions-plugins` and select **Enable auto-update**.
 
-When the plugin also arrives from the claude.ai account, Claude Code loads the device's copy and reports the synced copy as not loaded.
+When a plugin also arrives from the claude.ai account, Claude Code loads the device's copy and reports the synced copy as not loaded.
 
 ## Set up a new computer
 
 1. Install Claude Code and sign in.
 2. Install the 1Password app on macOS, Windows, or Linux, sign in to your accounts, and turn on the CLI integration and the SSH agent under **Settings > Developer**.
-3. Get the plugin: through the claude.ai account, or on the device with an SSH key or Git credentials that can read the repository, as [Installation](#installation) describes.
+3. Get the plugins: through the claude.ai account, or on the device with an SSH key or Git credentials that can read the repository, as [Installation](#installation) describes.
 4. Ask Claude to set up the computer. The Engineering Playbook's Machine Setup rule installs the CLIs, writes the Claude Code settings, builds the SSH config from the SSH Key items in 1Password, sets the Git identities, and clones the repositories you name.
 
 ## Versioning
@@ -46,7 +46,7 @@ The plugins deliberately have no `version` field: Claude Code uses the commit SH
 
 ## Add a plugin
 
-1. Create `plugins/<name>/.claude-plugin/plugin.json` with the plugin's `name`, a `description`, and `hmtkyn` as the `author`. Add the plugin's components, such as `skills/` or `hooks/hooks.json`, and a `README.md` next to them.
+1. Create `plugins/<name>/.claude-plugin/plugin.json` with the plugin's `name`, a `description`, and Up Solutions as the `author`. Add the plugin's components, such as `skills/` or `hooks/hooks.json`, and a `README.md` next to them.
 2. Add an entry to [`marketplace.json`](.claude-plugin/marketplace.json) with the same `name` and the source `./plugins/<name>`.
 3. Add the plugin to the [table](#plugins), then run the checks below.
 
