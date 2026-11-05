@@ -6,6 +6,7 @@ effort: xhigh
 disallowedTools: Agent
 skills:
   - engineering-playbook:architecture-and-code
+  - engineering-playbook:feature-flags
   - engineering-playbook:code-comments
   - engineering-playbook:testing
   - engineering-playbook:security
