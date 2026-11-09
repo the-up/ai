@@ -1,7 +1,7 @@
 ---
 name: large-task-builder
 description: "Builds the code and tests of one large, cross-system, or judgment-heavy task in the worktree its prompt names, for the session that launched it, which runs git, the checks, the PR, and the merge. For a well-scoped task, use playbook:builder."
-model: claude-opus-5-5
+model: opus
 effort: xhigh
 disallowedTools: Agent
 skills:

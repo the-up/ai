@@ -1,6 +1,6 @@
 ---
 name: architecture-and-code
-description: "Architecture and code rules: existing layer and module boundaries, where business logic lives, reuse, named exports without barrel files, a feature flag for every new feature or domain, error handling, structured logging, reversible migrations, N+1 queries, translation files, UTC time, money amounts, dependency choice, Node.js and pnpm. Load when writing code or adding dependencies."
+description: "Architecture and code rules: existing layer and module boundaries, where business logic lives, reuse, named exports without barrel files, a feature flag for every new feature or domain, error handling, structured logging, reversible migrations, N+1 queries, translation files, UTC time, money amounts, dependency choice, model aliases in Claude Code configuration, Node.js and pnpm. Load when writing code, adding dependencies, or configuring Claude Code."
 ---
 
 # Architecture and Code
@@ -19,4 +19,5 @@ description: "Architecture and code rules: existing layer and module boundaries,
 - In multilingual projects, don't hard-code user-facing text; keep it in translation files.
 - Store time in UTC and display it in the user's time zone; store money amounts as integer minor units or as decimals, not as floats.
 - When adding a dependency or tool, choose the option that is compatible with the project and its license, the latest stable release, not deprecated, actively maintained, and widely used. Commit the lock file; install from the lock file in CI.
+- In Claude Code subagent definitions and in the commands and scripts that start Claude Code, select the model with an alias such as `opus`, `sonnet`, `haiku`, or `fable`, or with `inherit` in a subagent, not with a full model ID such as `claude-opus-5-5`, so that each new model arrives without an update. Pin a full model ID only where a task needs one fixed model. An application's Claude API calls are different: they name an exact model ID, and moving them to a new model is planned work.
 - In Node.js projects, recommend the current Node.js LTS release as the runtime and pnpm instead of npm as the package manager in every environment, including local development (Windows, Linux, and macOS), CI/CD, and prod. Pin the Node.js and pnpm versions with the `engines` and `packageManager` fields, and use the same versions in every environment. Write scripts and setup steps to be cross-platform; don't tie them to one operating system or shell. If the project uses another package manager, follow it and propose moving to pnpm as separate work. If that's approved, install pnpm in every environment with the official method.

@@ -56,6 +56,17 @@ for plugin in plugins/*/; do
     fi
   done
 
+  for file in "$plugin"/agents/*.md; do
+    frontmatter=$(awk 'NR == 1 { if ($0 != "---") exit; next } $0 == "---" { exit } { print }' "$file")
+    model=$(sed -n 's/^model: *//p' <<< "$frontmatter")
+    model=${model#\"}
+    model=${model%\"}
+    case $model in
+      '' | fable | opus | sonnet | haiku | inherit) ;;
+      *) fail "$file" "model must be an alias (fable, opus, sonnet, haiku) or inherit, not $model" ;;
+    esac
+  done
+
   if [ -f "$index" ] && [ "$(wc -m < "$index")" -gt 10000 ]; then
     fail "$index" "must be at most 10000 characters, the limit for hook output"
   fi

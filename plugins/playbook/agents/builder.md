@@ -1,7 +1,7 @@
 ---
 name: builder
 description: "Builds the code and tests of one well-scoped task in the worktree its prompt names, for the session that launched it, which runs git, the checks, the PR, and the merge. For a large, cross-system, or judgment-heavy task, use playbook:large-task-builder."
-model: claude-sonnet-5-5
+model: sonnet
 effort: xhigh
 disallowedTools: Agent
 skills:
