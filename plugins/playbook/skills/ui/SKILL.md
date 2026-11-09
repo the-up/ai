@@ -1,6 +1,6 @@
 ---
 name: ui
-description: "UI rules: mobile-first responsive design, Tailwind CSS, shadcn/ui on Base UI in React projects and shadcn-vue or Nuxt UI in Vue projects, the inset shell with light, dark, and system themes for the screens customers don't see, the icon library, theme tokens, and the bans on inline styles and CSS files. Load when changing UI, components, or styles."
+description: "UI rules: mobile-first responsive design, Tailwind CSS, shadcn/ui on Base UI in React projects and shadcn-vue or Nuxt UI in Vue projects, the inset shell with light, dark, and system themes for the screens customers don't see, the icon library, theme tokens, separate font families for headings and body text, and the bans on inline styles and CSS files. Load when changing UI, components, styles, or a design system."
 ---
 
 # UI
@@ -17,6 +17,7 @@ description: "UI rules: mobile-first responsive design, Tailwind CSS, shadcn/ui 
 - Always offer light, dark, and system themes on these screens, with system as the default. Remember each person's choice, apply it before the page first paints, define every color token for both themes, and check each screen in both. Use the setup that the component library documents, such as `next-themes` with shadcn/ui, `useColorMode` from VueUse with shadcn-vue, or Nuxt UI's color mode components.
 - Ask the user to choose the icon library among Lucide, Phosphor, and Tabler; if the project already uses one of them, continue with it without asking. Use icons as SVG components, not as an icon font, and set the component library to the same icon library, for shadcn/ui with `shadcn migrate icons`.
 - Use theme tokens (the component library's CSS variables, `@theme`) for color, spacing, radius, and typography; don't write hard-coded values (`#1a1a1a`, `bg-[#1a1a1a]`).
+- Use at least two font families in every interface and design system: one for headings and one for body text. Define them as theme tokens, such as `--font-heading` next to `--font-sans` in `@theme`, apply the heading family to headings through the theme instead of on each element, and self-host both with the framework's font tooling, such as `next/font`, `@nuxt/fonts`, or Fontsource packages.
 - Don't write inline JS or CSS: don't use the `style` attribute, `<style>` and inline `<script>` blocks, or event attributes such as `onclick` in HTML. Exceptions: passing a runtime value through `style` only as a CSS variable that a Tailwind class uses (for example `bg-(--brand-color)`), JSON-LD data blocks, and framework-generated code.
 - In Tailwind projects, don't create new CSS files, and don't use CSS modules, Sass/Less, CSS-in-JS, or component-scoped `<style>`. Only the entry CSS file that contains `@import "tailwindcss"` and the configuration files of Tailwind and the component library may exist; if a custom style is needed, define it in the entry file with `@theme`, `@utility`, or `@layer`.
 - In the files you change, move CSS files, inline styles, and the use of other UI libraries to Tailwind and the project's component library from these rules; if Tailwind isn't installed or the migration would grow the task, propose the migration as separate work.
