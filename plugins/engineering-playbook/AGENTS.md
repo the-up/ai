@@ -39,4 +39,6 @@ The plugin also has two builder subagents, `engineering-playbook:builder` and `e
 - [Testing](skills/testing/SKILL.md), for every change in behavior
 - [Code Comments](skills/code-comments/SKILL.md), for every change to code or configuration
 
+The [Artifacts](skills/artifacts/SKILL.md) rules apply in every session, with or without a task: load them when you write, publish, or update an artifact, a doc, or an HTML report.
+
 The [Machine Setup](skills/machine-setup/SKILL.md) rules aren't part of the task workflow: load them when you set up a computer or when something they cover is missing.
