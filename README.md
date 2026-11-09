@@ -6,7 +6,7 @@ This repository is the `up-solutions-plugins` Claude Code plugin marketplace of 
 
 | Plugin | ID | Description |
 | :- | :- | :- |
-| [Up Solutions Playbook](plugins/playbook) | `playbook@up-solutions-plugins` | Development rules and practices for AI coding agents as skills, applied by each project's profile, with the rule index added to every session and builder subagents that build ready tasks at the same time |
+| [Up Solutions Playbook](plugins/playbook) | `playbook@up-solutions-plugins` | Development rules and practices for AI coding agents as skills, applied by each project's profile, with the rule index added to every session and builder subagents that build each task while the session orchestrates |
 
 ## Access
 
