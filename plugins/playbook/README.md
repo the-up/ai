@@ -1,11 +1,12 @@
 # Up Solutions Playbook
 
-Up Solutions' development rules and practices for AI coding agents, for the members of the Up Solutions organization. [AGENTS.md](AGENTS.md) lists the workflow rules in order and the topic rules that apply by each project's profile; each rule lives in `skills/<name>/SKILL.md`. The builder subagents live in `agents/`.
+Up Solutions' development rules and practices for AI coding agents, for the members of the Up Solutions organization. [AGENTS.md](AGENTS.md) lists the workflow rules in order and the topic rules that apply by each project's profile; each rule lives in `skills/<name>/SKILL.md`. The builder and reviewer subagents live in `agents/`.
 
 The `playbook` plugin:
 
 - provides each rule as a `playbook:<name>` skill,
-- provides two builder subagents, `playbook:builder` on Sonnet and `playbook:large-task-builder` on Opus, each of which builds one task's code and tests for the session that launches it,
+- provides three builder subagents, each named after the model it runs on and each of which builds one task's code and tests for the session that orchestrates it: `playbook:builder-opus` for most tasks, `playbook:builder-sonnet` for small, fully specified tasks, and `playbook:builder-fable` for the hardest ones,
+- provides a reviewer subagent, `playbook:reviewer-opus`, which reviews each task's change at the `max` effort level and changes no files,
 - provides `scripts/watch-updates.sh`, which the Live Task Updates rule runs through the Monitor tool to watch GitHub, GitLab, Jira, Linear, or ClickUp for new updates,
 - adds the `AGENTS.md` index to the context at the start of every session and after compaction.
 

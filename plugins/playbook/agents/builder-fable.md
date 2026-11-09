@@ -1,7 +1,7 @@
 ---
-name: builder
-description: "Builds the code and tests of one well-scoped task in the worktree its prompt names, for the session that launched it, which runs git, the checks, the PR, and the merge. For a large, cross-system, or judgment-heavy task, use playbook:large-task-builder."
-model: sonnet
+name: builder-fable
+description: "Builds the code and tests of one of the hardest tasks on Fable, such as a large change that crosses systems, a change to the architecture, or a problem whose cause isn't known, in the worktree its prompt names, for the session that launched it, which runs git, the checks, the PR, and the merge. For any other task, use playbook:builder-opus."
+model: fable
 effort: xhigh
 disallowedTools: Agent
 skills:

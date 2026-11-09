@@ -5,7 +5,7 @@ description: "A separate Git worktree for every task, created from the repositor
 
 # Worktrees and Branches
 
-- Develop every task in its own Git worktree; don't work in the main clone. Only you and the builder you give the task to work in a task's worktree; don't share it with other sessions or agents.
+- Develop every task in its own Git worktree; don't work in the main clone. Only you, the builder you give the task to, and the reviewer of its change work in a task's worktree; don't share it with other sessions or agents.
 - Create the worktrees from the repository's main clone: the clone of the repository in a folder named `<repo>` (check its `origin` URL). If there's none, clone the repository once into the session's root folder as `<repo>`. In the main clone, run only the `fetch`, `worktree`, and `branch` commands in these rules; leave its checked-out branch and local changes as they are, and don't delete it, because other sessions and their worktrees depend on it.
 - Determine the main branch from the remote repository. Fetch it in the main clone, then add the worktree next to the main clone as `<repo>-<TASK-KEY>`, or as `<repo>-<slug>` when there's no task, on a new task branch that starts from the remote main branch:
 
@@ -40,3 +40,12 @@ description: "A separate Git worktree for every task, created from the repositor
   Leave the worktree before you remove it, so that no shell or session has it as its working directory: on Windows, Git can't delete a folder that a process uses that way, and `git worktree remove` fails and leaves the empty folder behind.
 
 - Git doesn't recommend checking out a repository with submodules in several worktrees. For such a repository, work in a separate clone with the same folder name instead (`git clone --branch <main-branch> <repo-url> <repo>-<TASK-KEY>`), and delete it at the end of the post-merge cleanup after the same checks.
+- For a review that the user asks for, as the [Core Rules](../core-rules/SKILL.md) describe, add a worktree without a task branch: fetch in the main clone, then check out the change's latest commit next to the main clone as `<repo>-<slug>`, and remove the worktree when the review is done:
+
+  ```bash
+  git -C <repo> fetch origin
+  git -C <repo> worktree add --detach ../<repo>-<slug> origin/<branch>
+  git -C <repo> worktree remove ../<repo>-<slug>
+  ```
+
+  It doesn't wait for a merge and has no branch to delete. Leave it before you remove it, as you would a task worktree. Nothing should be written in it, so if `git worktree remove` refuses because the worktree has changes, don't use `--force`, and ask the user.

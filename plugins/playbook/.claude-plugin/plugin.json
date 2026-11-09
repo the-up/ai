@@ -1,7 +1,7 @@
 {
   "name": "playbook",
   "displayName": "Up Solutions Playbook",
-  "description": "Development rules and practices for AI coding agents as skills, applied by each project's profile, with the rule index added to every session and builder subagents that build ready tasks at the same time",
+  "description": "Development rules and practices for AI coding agents as skills, applied by each project's profile, with the rule index added to every session and builder and reviewer subagents that build and review each task while the session orchestrates",
   "author": {
     "name": "Up Solutions",
     "url": "https://up-solutions.net/en"
