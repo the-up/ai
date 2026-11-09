@@ -1,10 +1,10 @@
-# Up Solutions Engineering Playbook
+# Up Solutions Playbook
 
 The workflow rules apply to every task, in this order. The topic rules apply when the project's profile and the files you change call for them; the [Project Profile](skills/project-profile/SKILL.md) rules say which ones.
 
-Each rule is also a skill in the `engineering-playbook` plugin, named after its folder (for example `engineering-playbook:core-rules` for `skills/core-rules/SKILL.md`). When the plugin is installed, load the rules as skills.
+Each rule is also a skill in the `playbook` plugin, named after its folder (for example `playbook:core-rules` for `skills/core-rules/SKILL.md`). When the plugin is installed, load the rules as skills.
 
-The plugin also has two builder subagents, `engineering-playbook:builder` and `engineering-playbook:large-task-builder`. Each one builds the code and tests of one task in the worktree it's given, for the session that launches it; the [Core Rules](skills/core-rules/SKILL.md) say when to use them.
+The plugin also has two builder subagents, `playbook:builder` and `playbook:large-task-builder`. Each one builds the code and tests of one task in the worktree it's given, for the session that launches it; the [Core Rules](skills/core-rules/SKILL.md) say when to use them.
 
 ## Workflow
 
@@ -38,5 +38,7 @@ The plugin also has two builder subagents, `engineering-playbook:builder` and `e
 - [Rewrites and Rollouts](skills/rewrites-and-rollouts/SKILL.md)
 - [Testing](skills/testing/SKILL.md), for every change in behavior
 - [Code Comments](skills/code-comments/SKILL.md), for every change to code or configuration
+
+The [Artifacts](skills/artifacts/SKILL.md) rules apply in every session, with or without a task: load them when you write, publish, or update an artifact, a doc, or an HTML report.
 
 The [Machine Setup](skills/machine-setup/SKILL.md) rules aren't part of the task workflow: load them when you set up a computer or when something they cover is missing.
