@@ -5,7 +5,7 @@ description: "A separate Git worktree for every task, created from the repositor
 
 # Worktrees and Branches
 
-- Develop every task in its own Git worktree; don't work in the main clone. Only you and the builder you give the task to work in a task's worktree; don't share it with other sessions or agents.
+- Develop every task in its own Git worktree; don't work in the main clone. Only you, the builder you give the task to, and the reviewer of its change work in a task's worktree; don't share it with other sessions or agents.
 - Create the worktrees from the repository's main clone: the clone of the repository in a folder named `<repo>` (check its `origin` URL). If there's none, clone the repository once into the session's root folder as `<repo>`. In the main clone, run only the `fetch`, `worktree`, and `branch` commands in these rules; leave its checked-out branch and local changes as they are, and don't delete it, because other sessions and their worktrees depend on it.
 - Determine the main branch from the remote repository. Fetch it in the main clone, then add the worktree next to the main clone as `<repo>-<TASK-KEY>`, or as `<repo>-<slug>` when there's no task, on a new task branch that starts from the remote main branch:
 
