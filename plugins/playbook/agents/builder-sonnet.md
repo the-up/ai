@@ -1,8 +1,8 @@
 ---
 name: builder-sonnet
-description: "Builds the code and tests of one small, fully specified task on Sonnet, such as a rename, a text or configuration change, or a repetitive edit that follows an existing pattern, in the worktree its prompt names, for the session that launched it, which runs git, the checks, the PR, and the merge. For any other task, use playbook:builder-opus."
+description: "Builds the code and tests of one small or well-scoped, fully specified task on Sonnet, such as a rename, a text or configuration change, a repetitive edit that follows an existing pattern, or a bug fix whose cause and fix the prompt names, in the worktree its prompt names, for the session that launched it, which runs git, the checks, the PR, and the merge. For any other task, use playbook:builder-opus."
 model: sonnet
-effort: xhigh
+effort: medium
 disallowedTools: Agent
 skills:
   - playbook:architecture-and-code
