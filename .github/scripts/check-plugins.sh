@@ -65,6 +65,12 @@ for plugin in plugins/*/; do
       '' | fable | opus | sonnet | haiku | inherit) ;;
       *) fail "$file" "model must be an alias (fable, opus, sonnet, haiku) or inherit, not $model" ;;
     esac
+    if grep -q '^autoCompactWindow:' <<< "$frontmatter"; then
+      window=$(sed -n 's/^autoCompactWindow:[[:space:]]*//p' <<< "$frontmatter" | sed 's/[[:space:]]*$//')
+      if [[ ! $window =~ ^[1-9][0-9]{5,6}$ ]] || [ "$window" -gt 1000000 ]; then
+        fail "$file" "autoCompactWindow must be a whole number of tokens from 100000 to 1000000, not '$window'"
+      fi
+    fi
   done
 
   if [ -f "$index" ] && [ "$(wc -m < "$index")" -gt 10000 ]; then

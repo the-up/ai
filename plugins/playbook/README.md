@@ -7,6 +7,7 @@ The `playbook` plugin:
 - provides each rule as a `playbook:<name>` skill,
 - provides three builder subagents, each named after the model it runs on and each of which builds one task's code and tests for the session that orchestrates it: `playbook:builder-opus` for most tasks, `playbook:builder-sonnet` for small, fully specified tasks, and `playbook:builder-fable` for the hardest ones,
 - provides a reviewer subagent, `playbook:reviewer-opus`, which reviews each task's change at the `max` effort level and changes no files,
+- sets each subagent's auto-compact window to 200,000 tokens, so that a long task doesn't send a growing context with every request,
 - provides `scripts/watch-updates.sh`, which the Live Task Updates rule runs through the Monitor tool to watch GitHub, GitLab, Jira, Linear, or ClickUp for new updates,
 - adds the `AGENTS.md` index to the context at the start of every session and after compaction.
 

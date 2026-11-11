@@ -3,6 +3,7 @@ name: builder-sonnet
 description: "Builds the code and tests of one small, fully specified task on Sonnet, such as a rename, a text or configuration change, or a repetitive edit that follows an existing pattern, in the worktree its prompt names, for the session that launched it, which runs git, the checks, the PR, and the merge. For any other task, use playbook:builder-opus."
 model: sonnet
 effort: xhigh
+autoCompactWindow: 200000
 disallowedTools: Agent
 skills:
   - playbook:architecture-and-code
