@@ -16,6 +16,8 @@ description: "Setting up a new macOS, Windows, or Linux computer so that nothing
 - Sign in to each Git hosting account with its CLI (`gh auth login`, `glab auth login`), and run `gh auth setup-git`. Claude Code clones a private plugin marketplace over SSH with a key in the SSH agent, or over HTTPS with these credentials.
 - Merge these into `~/.claude/settings.json` without removing keys the file already has:
   - `"attribution": false`;
+  - `"autoMemoryEnabled": false`, so that Claude Code neither reads nor writes its auto memory on the computer: what a later session needs lives in the task and in the repository, as the [Task Management](../task-management/SKILL.md) rules describe;
+  - `"cleanupPeriodDays": 1`, so that Claude Code deletes session transcripts that are more than a day old when a session starts; the desktop app's session transcripts are exempt from this key, and `desktopSessionCleanupPeriodDays` limits them instead, a key you add only when the user asks for it;
   - each plugin marketplace the user names, with `autoUpdate` on, and its plugins enabled; when a plugin also arrives as `<plugin>@synced` from the claude.ai account, Claude Code loads this copy and leaves the synced one unloaded;
   - the permission mode, model, and effort level the user asks for.
 - Point SSH at the 1Password agent:
