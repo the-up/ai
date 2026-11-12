@@ -12,7 +12,7 @@ The `playbook` plugin:
 
 ## Sources
 
-The topic rules draw on experience and on these write-ups:
+The topic rules draw on experience and on these sources:
 
 - [Rebuilding the global town square from scratch](https://blog.x.com/en/engineering/rebuilding-the-global-town-square-from-scratch), X Engineering, 2026-11-04: rendering for each audience, web performance, gradual rollouts, and lint rules for code that AI agents write.
 - [Feature Toggles (aka Feature Flags)](https://martinfowler.com/articles/feature-toggles.html), Pete Hodgson on martinfowler.com, 2017-10-09: flag types, where flag values live, toggle points, testing both states, and the carrying cost of flags.
@@ -25,6 +25,9 @@ The topic rules draw on experience and on these write-ups:
 - [Simplest possible feature toggle](https://www.thoughtworks.com/radar/techniques/simplest-possible-feature-toggle), Thoughtworks Technology Radar, 2020-05: a flag system no heavier than the project needs.
 - [Google Cloud incident report](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW), 2025-06-12: a new code path without a flag or error handling, and a kill switch that took 40 minutes to roll out.
 - [Cloudflare outage on November 18, 2025](https://blog.cloudflare.com/18-november-2025-outage/) and [on December 5, 2025](https://blog.cloudflare.com/5-december-2025-outage/), Cloudflare: validating generated configuration, global kill switches, and a kill switch path that had never been exercised.
+- [`WKWebViewIOS.mm`](https://github.com/WebKit/WebKit/blob/main/Source/WebKit/UIProcess/API/ios/WKWebViewIOS.mm), [`WKContentViewInteraction.mm`](https://github.com/WebKit/WebKit/blob/main/Source/WebKit/UIProcess/ios/WKContentViewInteraction.mm), and [`UserInterfaceIdiom.mm`](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/PAL/pal/system/ios/UserInterfaceIdiom.mm), WebKit: the zoom to a focused form control, which aims for 16px text and runs only on the iPhone.
+- [Meta viewport allows for zoom](https://www.w3.org/WAI/standards-guidelines/act/rules/b4f0c3/), W3C ACT rule: `user-scalable=no` and a `maximum-scale` under 2 fail WCAG 1.4.4.
+- [16px or Larger Text Prevents iOS Form Zoom](https://css-tricks.com/16px-or-larger-text-prevents-ios-form-zoom/), CSS-Tricks, 2021-05-04: the zoom and the 16px threshold.
 
 ## Installation
 
