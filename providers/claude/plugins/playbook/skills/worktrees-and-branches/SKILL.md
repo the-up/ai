@@ -11,6 +11,9 @@ description: "A separate Git worktree for every task, created from the repositor
 
   ```bash
   git -C <repo> fetch origin
+  ```
+
+  ```bash
   git -C <repo> worktree add --no-track -b <branch> ../<repo>-<TASK-KEY> origin/<main-branch>
   ```
 
@@ -21,6 +24,9 @@ description: "A separate Git worktree for every task, created from the repositor
 
   ```bash
   git -C <repo> fetch origin
+  ```
+
+  ```bash
   git -C <repo> worktree add ../<repo>-<TASK-KEY> <branch>
   ```
 
@@ -41,6 +47,9 @@ description: "A separate Git worktree for every task, created from the repositor
 
   ```bash
   git -C <repo> worktree remove ../<repo>-<TASK-KEY>
+  ```
+
+  ```bash
   git -C <repo> branch -D <branch>
   ```
 
@@ -53,7 +62,13 @@ description: "A separate Git worktree for every task, created from the repositor
 
   ```bash
   git -C <repo> fetch origin
+  ```
+
+  ```bash
   git -C <repo> worktree add --detach ../<repo>-<slug> origin/<branch>
+  ```
+
+  ```bash
   git -C <repo> worktree remove ../<repo>-<slug>
   ```
 

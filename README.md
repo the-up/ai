@@ -35,6 +35,9 @@ Do this once in every claude.ai account you use. Each plugin then reaches Claude
 
 ```bash
 claude plugin marketplace add the-up/ai
+```
+
+```bash
 claude plugin install playbook@up-solutions
 ```
 
@@ -64,7 +67,7 @@ The Claude Code plugins deliberately have no `version` field: Claude Code uses t
 [CI](.github/workflows/ci.yml) runs on every pull request and every push to `main`:
 
 - `claude plugin validate` validates the marketplace from the repository root, then each plugin from its own folder, which also checks the plugin's skills and hooks.
-- [`check-plugins.sh`](.github/scripts/check-plugins.sh) checks that each folder under `providers/claude/plugins/` has a manifest with the folder's name and a marketplace entry with the source `./providers/claude/plugins/<name>`, and that every relative marketplace source exists. It checks that each skill's `name` matches its folder and that its `description` is a single line of at most 1,024 characters without `<` or `>`, which the claude.ai sync treats as XML tags. It checks that each subagent selects its `model` with an alias (`fable`, `opus`, `sonnet`, or `haiku`) or `inherit`, never a full model ID, so that the subagents move to each new model. For a plugin with an `AGENTS.md`, it also checks that the file links every skill and stays within the 10,000-character limit for hook output. Finally, it checks that relative links resolve.
+- [`check-plugins.sh`](.github/scripts/check-plugins.sh) checks that each folder under `providers/claude/plugins/` has a manifest with the folder's name and a marketplace entry with the source `./providers/claude/plugins/<name>`, and that every relative marketplace source exists. It checks that each skill's `name` matches its folder and that its `description` is a single line of at most 1,024 characters without `<` or `>`, which the claude.ai sync treats as XML tags. It checks that each subagent selects its `model` with an alias (`fable`, `opus`, `sonnet`, or `haiku`) or `inherit`, never a full model ID, so that the subagents move to each new model. For a plugin with an `AGENTS.md`, it also checks that the file links every skill and stays within the 10,000-character limit for hook output. It checks that each shell code block in the Markdown files holds one command, so that every step copies and runs on its own. Finally, it checks that relative links resolve.
 - gitleaks scans the Git history for secrets.
 
 On pull requests, [`check-pull-request.sh`](.github/scripts/check-pull-request.sh) also checks the title, branch name, and commit headers against the [commit](providers/claude/plugins/playbook/skills/commits/SKILL.md) and [branch](providers/claude/plugins/playbook/skills/worktrees-and-branches/SKILL.md) rules.
@@ -73,7 +76,13 @@ Run the first two checks locally before you push:
 
 ```bash
 claude plugin validate .
+```
+
+```bash
 for plugin in providers/claude/plugins/*/; do claude plugin validate "$plugin"; done
+```
+
+```bash
 .github/scripts/check-plugins.sh
 ```
 
