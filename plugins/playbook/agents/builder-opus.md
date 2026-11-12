@@ -1,6 +1,6 @@
 ---
 name: builder-opus
-description: "Builds the code and tests of one task on Opus, in the worktree its prompt names, for the session that launched it, which runs git, the checks, the PR, and the merge. The usual builder: use it unless the task is small and fully specified (playbook:builder-sonnet) or one of the hardest (playbook:builder-fable)."
+description: "Builds the code and tests of one task on Opus, in the worktree its prompt names, for the session that launched it, which runs git, the checks, the PR, and the merge. The usual builder: use it unless the task is one of the hardest (playbook:builder-fable)."
 model: opus
 effort: xhigh
 disallowedTools: Agent

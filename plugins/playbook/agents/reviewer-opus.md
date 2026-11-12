@@ -1,8 +1,8 @@
 ---
 name: reviewer-opus
-description: "Reviews one task's change on Opus at max effort, in the worktree its prompt names, for the session that launched it: reads the diff and the code around it against the task's acceptance criteria and the rules, and reports what to fix. It changes no files and runs no checks; the session runs git, the checks, the PR, and the merge."
+description: "Reviews one task's change on Opus at xhigh effort, in the worktree its prompt names, for the session that launched it, and reports what to fix. It changes no files and runs no checks; the session runs git, the checks, the PR, and the merge. The usual reviewer: use it unless a missed mistake in the change would be expensive (playbook:reviewer-fable)."
 model: opus
-effort: max
+effort: xhigh
 disallowedTools: Agent, Edit, Write, NotebookEdit
 skills:
   - playbook:architecture-and-code
