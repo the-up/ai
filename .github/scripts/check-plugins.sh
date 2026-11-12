@@ -93,4 +93,15 @@ for file in *.md providers/*.md providers/*/*.md "$plugins_dir"/*/*.md "$plugins
   done <<< "$links"
 done
 
+for file in *.md providers/*.md providers/*/*.md "$plugins_dir"/*/*.md "$plugins_dir"/*/skills/*/SKILL.md; do
+  blocks=$(awk '
+    /^[[:space:]]*```(bash|sh|shell|console|powershell)[[:space:]]*$/ { inside = 1; start = NR; commands = 0; joined = 0; heredoc = 0; next }
+    inside && /^[[:space:]]*```[[:space:]]*$/ { if (commands > 1 && !heredoc) print start; inside = 0; next }
+    inside && NF { if (!joined) commands++; joined = ($0 ~ /\\$/); if ($0 ~ /<</) heredoc = 1 }
+  ' "$file")
+  for line in $blocks; do
+    fail "$file:$line" "code block must hold one command, so that it copies and runs on its own"
+  done
+done
+
 exit "$status"
