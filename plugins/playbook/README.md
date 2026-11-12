@@ -5,8 +5,20 @@ Up Solutions' development rules and practices for AI coding agents, for the memb
 The `playbook` plugin:
 
 - provides each rule as a `playbook:<name>` skill,
-- provides three builder subagents, each named after the model it runs on and each of which builds one task's code and tests for the session that orchestrates it: `playbook:builder-opus` for most tasks, `playbook:builder-sonnet` for small or well-scoped, fully specified tasks, and `playbook:builder-fable` for the hardest ones,
-- provides a reviewer subagent, `playbook:reviewer-opus`, which reviews a task's change at the `high` effort level and changes no files,
+- provides builder subagents, each of which builds one task's code and tests for the session that orchestrates it, and reviewer subagents, each of which reviews one task's change or plan and changes no files; each is named `<role>-<model>-<effort>` after its role, the model it runs on, and its effort level, and the session chooses each one by the task:
+  - `playbook:builder-haiku-medium`: a mechanical edit that a check verifies,
+  - `playbook:builder-sonnet-low`: a first sketch that will be thrown away or reworked, such as a prototype or the mockup variants to choose a direction from,
+  - `playbook:builder-sonnet-medium`: a small or well-scoped task whose brief leaves nothing to decide,
+  - `playbook:builder-opus-medium`: a task with a clear scope whose brief settles the decisions, that is, everyday feature work,
+  - `playbook:builder-opus-high`: a task where getting it right depends on cases that are quick to overlook, and the builder to use when you can't tell,
+  - `playbook:builder-opus-xhigh`: a long task with many cases that are quick to overlook,
+  - `playbook:builder-fable-high`: the hardest tasks, such as a large change that crosses systems or a problem whose cause isn't known,
+  - `playbook:builder-fable-xhigh`: one of the hardest tasks that also runs long,
+  - `playbook:builder-fable-max`: a rare hard problem that it must work through alone and where time and tokens don't matter,
+  - `playbook:reviewer-opus-medium`: a change that carries little risk but is too large to check at a glance,
+  - `playbook:reviewer-opus-high`: the usual reviewer, for every change and every plan that fits no other reviewer,
+  - `playbook:reviewer-fable-xhigh`: a change where a missed mistake is costly: security, money, permissions or sign-in, personal data, a migration or a shared schema, or the CI and deploy workflows; and a plan that changes the architecture,
+  - `playbook:reviewer-fable-max`: a security audit, and a plan or a change that would be costly to reverse,
 - provides `scripts/watch-updates.sh`, which the Live Task Updates rule runs through the Monitor tool to watch GitHub, GitLab, Jira, Linear, or ClickUp for new updates,
 - adds the `AGENTS.md` index to the context at the start of every session and after compaction.
 
