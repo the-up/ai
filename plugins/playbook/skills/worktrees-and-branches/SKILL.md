@@ -1,6 +1,6 @@
 ---
 name: worktrees-and-branches
-description: "A separate Git worktree for every task, created from the repository's main clone: the worktree folder name, creating the task branch from the main branch, the branch name format and regex, and removing the worktree and branch after merge. Load before touching code, when creating a branch, and during post-merge cleanup."
+description: "A separate Git worktree for every task, created from the repository's main clone: the worktree folder name, creating the task branch from the main branch, continuing from a task branch that an earlier session pushed, the branch name format and regex, and removing the worktree and branch after merge. Load before touching code, when creating a branch, and during post-merge cleanup."
 ---
 
 # Worktrees and Branches
@@ -17,6 +17,15 @@ description: "A separate Git worktree for every task, created from the repositor
   With `--no-track`, the task branch doesn't track the main branch; set its upstream on the first push with `git push -u origin <branch>`.
 
 - If the worktree for this task already exists (`git worktree list`), use it instead of adding another one.
+- When the task branch already exists on the remote, for example because an earlier session pushed work in progress, as the [Task Management](../task-management/SKILL.md) rules describe, or opened its PR, fetch in the main clone and add the worktree from that branch instead of a new branch from the main branch, so that the work in progress comes with it:
+
+  ```bash
+  git -C <repo> fetch origin
+  git -C <repo> worktree add ../<repo>-<TASK-KEY> <branch>
+  ```
+
+  When the main clone has no local branch of that name, Git creates it from `origin/<branch>` and sets it to track that branch. When the worktree or a local branch for the task already exists on this computer and the task branch has moved on the remote, bring it up to date with `git -C <repo>-<TASK-KEY> pull --ff-only` before you continue; when it can't fast-forward, don't force anything, and ask the user.
+
 - A new worktree contains only tracked files: generate `.env` in it according to the [Environment Variables](../environment-variables/SKILL.md) rules, and install the dependencies before a builder starts in it.
 - Commit only to the task branch; don't commit directly to the main branch or a protected branch. Git checks out a branch in only one worktree at a time, so don't switch the task worktree to the main branch.
 - All worktrees share one stash. To set work aside, commit it to the task branch instead of using `git stash`, so that another session doesn't apply or drop it.
