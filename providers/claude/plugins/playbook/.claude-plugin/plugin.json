@@ -6,7 +6,7 @@
     "name": "Up Solutions",
     "url": "https://up-solutions.net/en"
   },
-  "homepage": "https://github.com/the-up/up-solutions-plugins/tree/main/plugins/playbook#readme",
-  "repository": "https://github.com/the-up/up-solutions-plugins",
+  "homepage": "https://github.com/the-up/ai/tree/main/providers/claude/plugins/playbook#readme",
+  "repository": "https://github.com/the-up/ai",
   "keywords": ["agents-md", "coding-guidelines", "developer-workflow"]
 }

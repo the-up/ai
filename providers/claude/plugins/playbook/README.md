@@ -34,7 +34,7 @@ The topic rules draw on experience and on these sources:
 In a Claude Code session, add the marketplace and install the plugin in one step:
 
 ```text
-/plugin install playbook --marketplace the-up/up-solutions-plugins
+/plugin install playbook --marketplace the-up/ai
 ```
 
-For the other ways to install it, including through claude.ai, see the [marketplace README](../../README.md#installation).
+For the other ways to install it, including through claude.ai, see the [marketplace README](../../../../README.md#installation).
