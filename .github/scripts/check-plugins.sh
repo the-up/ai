@@ -11,9 +11,11 @@ fail() {
   status=1
 }
 
-for plugin in plugins/*/; do
+plugins_dir=providers/claude/plugins
+
+for plugin in "$plugins_dir"/*/; do
   plugin=${plugin%/}
-  plugin_name=${plugin#plugins/}
+  plugin_name=${plugin#"$plugins_dir"/}
   manifest="$plugin/.claude-plugin/plugin.json"
   index="$plugin/AGENTS.md"
 
@@ -79,7 +81,7 @@ while IFS= read -r source; do
   fi
 done <<< "$sources"
 
-for file in *.md plugins/*/*.md plugins/*/skills/*/SKILL.md; do
+for file in *.md providers/*.md providers/*/*.md "$plugins_dir"/*/*.md "$plugins_dir"/*/skills/*/SKILL.md; do
   links=$(grep -oE '[]][(][^)]+[)]' "$file" | sed -E 's/^[]][(]([^)#]*).*/\1/' || true)
   while IFS= read -r target; do
     case $target in

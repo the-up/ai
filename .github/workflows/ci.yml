@@ -31,7 +31,7 @@ jobs:
       - name: Validate the marketplace and the plugins
         run: |
           claude plugin validate .
-          for plugin in plugins/*/; do
+          for plugin in providers/claude/plugins/*/; do
             claude plugin validate "$plugin"
           done
       - name: Check the plugins
