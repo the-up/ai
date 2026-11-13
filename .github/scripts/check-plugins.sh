@@ -83,8 +83,8 @@ for plugin in "$plugins_dir"/*/; do
       fail "$file" "name must end with -$model-$effort, its model and effort"
     fi
     case $name in
-      builder-*) expected=builder-opus-high ;;
-      reviewer-*) expected=reviewer-opus-medium ;;
+      builder-*) expected=builder-opus-xhigh ;;
+      reviewer-*) expected=reviewer-opus-high ;;
       *) expected=$name ;;
     esac
     if [ "$name" != "$expected" ]; then

@@ -5,9 +5,48 @@ Up Solutions' development rules and practices for AI coding agents, for the memb
 The `playbook` plugin:
 
 - provides each rule as a `playbook:<name>` skill,
-- provides a builder and a reviewer subagent, each named after its role, its model, and its effort level: `playbook:builder-opus-high` builds one task's code and tests on Opus at the `high` effort level for the session that orchestrates it, and `playbook:reviewer-opus-medium` reviews each task's change on Opus at the `medium` effort level and changes no files,
+- provides a builder and a reviewer subagent, each named after its role, its model, and its effort level: `playbook:builder-opus-xhigh` builds one task's code and tests on Opus at the `xhigh` effort level for the session that orchestrates it, and `playbook:reviewer-opus-high` reviews each task's change on Opus at the `high` effort level and changes no files,
 - provides `scripts/watch-updates.sh`, which the Live Task Updates rule runs through the Monitor tool to watch GitHub, GitLab, Jira, Linear, or ClickUp for new updates,
 - adds the `AGENTS.md` index to the context at the start of every session and after compaction.
+
+## Models and effort levels
+
+| Role | What it does | Who starts it | Model and effort |
+| :- | :- | :- | :- |
+| Pilot | The session that plans each task, orchestrates the builders and the reviewers, and runs git, the checks, and the PRs | You | Fable at `high`; Opus at `xhigh` when the Fable limit runs out |
+| Builder | Writes one task's code and tests | The pilot, as `playbook:builder-opus-xhigh` | Opus at `xhigh` |
+| Reviewer | Reviews one task's change and changes no files | The pilot, as `playbook:reviewer-opus-high` | Opus at `high` |
+| Moderator | The session that watches live streams, such as mail, Jira, GitHub, Slack, or a tool's own live stream, and passes what arrives to the other open sessions | You | Sonnet at `medium` |
+
+The plugin sets the model and the effort level of the builder and the reviewer in their definitions. It can't set them for a session: you choose the pilot's and the moderator's when you start them, with `/model` and `/effort`. Claude Code's default effort level for these models is `medium`, so set the level yourself.
+
+### Why these
+
+The choices come from a comparison of Claude Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 for each role, with the numbers as published on 2026-11-13:
+
+- **Builder on Opus at `xhigh`:** Cognition's FrontierCode 2.0 scores whether a maintainer would merge the change, and runs Claude models in Claude Code. Opus 5.5 scores 36.3% at `high`, 44.7% at `xhigh`, and 47.3% at `max`, at $2.42, $5.18, and $12.82 for each rollout.
+- **Reviewer on Opus at `high`:** in Anthropic's defect-search measurement, Opus 5.5 reaches an F1 score of 0.489 at `low`, 0.827 at `medium`, and 0.850 at `high`. On Scale's HLE-Diamond its calibration error is 7.1, against 36.8 for Sonnet 5.5.
+- **Pilot on Fable at `high`:** Fable 5.2 leads Opus 5.5 on Scale's HLE-Diamond, 72.4% to 55.0%, and on its Remote Labor Index, 41.25% to 21.25%. On FrontierCode 2.0 it scores 38.8% at `medium`, 46.2% at `high`, and 50.2% at `xhigh`, and Anthropic's effort guide says to start it at `high`.
+- **Opus at `xhigh` when the Fable limit runs out:** on Anthropic's SWE-bench Pro subset, Opus 5.5 at `xhigh` solves 96.5% of the tasks and Fable 5.2 at `high` 96.3%. On FrontierCode 2.0 they score 44.7% and 46.2%.
+- **Moderator on Sonnet at `medium`:** Anthropic describes Sonnet 5.5 as the best combination of speed and intelligence, and its effort guide starts well-specified multistep tool use at `medium` and latency-sensitive work at `medium` or `low`. No source measures this role directly.
+
+### Sources for the models
+
+The comparison is written up in two pages. They are Claude artifacts that are private to their owner and may not stay online, so the sources they draw on are listed here as well.
+
+- [Claude Rol Sıralaması v1](https://claude.ai/artifact/9VANAVbw8hKJSpWibpTM8j), in Turkish: the ranking from Anthropic's own sources.
+- [Claude Rol Sıralaması v2](https://claude.ai/artifact/Vqgb3syc6Gy4sAxhinHCDb), in Turkish: the ranking after adding Cognition's FrontierCode and Scale's leaderboards, and what changed.
+- [Introducing Claude Fable 5.2 and Claude Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2), Anthropic, 2026-11-09: when to use Fable, its orchestrator and advisor roles, and its benchmark table.
+- [Introducing Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5), Anthropic, 2026-09-22: coding, code review, delegation to subagents, and prompt injection results.
+- [Introducing Claude Sonnet 5.5](https://www.anthropic.com/claude-sonnet-5-5), Anthropic, 2026-09-28: its place next to Opus 5.5, its default effort levels, and its results at each effort level.
+- [Introducing Claude Haiku 5.5](https://www.anthropic.com/claude-haiku-5-5), Anthropic, 2026-10-07: high-volume and subagent work, speed, and price.
+- [Models overview](https://platform.claude.com/docs/en/models/overview) and [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model), Claude Platform docs: which model to start with, and each model's price, latency, and default effort level.
+- [Effort](https://platform.claude.com/docs/en/build-with-claude/effort), Claude Platform docs: the effort levels and the recommended level for each model.
+- [Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence), Claude Platform docs: SWE-bench Pro, agentic coding, and defect-search results for each model and effort level, with their cost.
+- [Model configuration](https://code.claude.com/docs/en/model-config), [Subagents](https://code.claude.com/docs/en/sub-agents), and [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices), Claude Code docs: the default effort levels, how a subagent's model and effort are set, and reviewers that can't edit.
+- [Push events into a running session with channels](https://code.claude.com/docs/en/channels) and [Message your other Claude Code sessions](https://code.claude.com/docs/en/cross-session-messaging), Claude Code docs: how events reach a session and how sessions message each other.
+- [FrontierCode Leaderboard](https://cognition.com/frontiercode) and [FrontierCode 2.0](https://cognition.com/blog/frontier-code-2.0), Cognition, 2026-10-27, rescored on 2026-11-11: the score and the cost of each model at each effort level, and how effort changes thoroughness and scope.
+- [Scale leaderboards](https://labs.scale.com/leaderboard), Scale: [SWE Atlas](https://labs.scale.com/leaderboard/swe-atlas?tab=overall), [SWE-Bench Pro V2](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=full), [HLE-Diamond](https://labs.scale.com/leaderboard/hle-diamond), [Remote Labor Index](https://labs.scale.com/leaderboard/rli), [HiL-Bench](https://labs.scale.com/leaderboard/hil), [MCP Atlas](https://labs.scale.com/leaderboard/mcp_atlas), [MultiChallenge](https://labs.scale.com/leaderboard/multichallenge?tab=large), and [Fortress](https://labs.scale.com/leaderboard/fortress).
 
 ## Sources
 

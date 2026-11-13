@@ -1,8 +1,8 @@
 ---
-name: builder-opus-high
-description: "Builds the code and tests of one task on Opus at high effort, in the worktree its prompt names, for the session that launched it, which runs git, the checks, the PR, and the merge. The only builder: use it for every task."
+name: builder-opus-xhigh
+description: "Builds the code and tests of one task on Opus at xhigh effort, in the worktree its prompt names, for the session that launched it, which runs git, the checks, the PR, and the merge. The only builder: use it for every task."
 model: opus
-effort: high
+effort: xhigh
 disallowedTools: Agent
 skills:
   - playbook:architecture-and-code
