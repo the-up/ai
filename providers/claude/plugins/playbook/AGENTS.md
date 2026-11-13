@@ -4,7 +4,7 @@ The workflow rules apply to every task, in this order. The topic rules apply whe
 
 Each rule is also a skill in the `playbook` plugin, named after its folder (for example `playbook:core-rules` for `skills/core-rules/SKILL.md`). When the plugin is installed, load the rules as skills.
 
-The plugin also has two builder subagents and two reviewer subagents, each named after the model it runs on: `playbook:builder-opus` and `playbook:builder-fable`, and `playbook:reviewer-opus` and `playbook:reviewer-fable`. A session takes every task and question as it arrives and writes none of the tasks' files itself: a builder builds each task's code and tests in the worktree it's given, and a reviewer reviews each change. The [Core Rules](skills/core-rules/SKILL.md) say how to work with them and which ones to choose.
+The plugin also has one builder subagent and one reviewer subagent, each named after its role, the model it runs on, and its effort level: `playbook:builder-opus-high` and `playbook:reviewer-opus-medium`. A session takes every task and question as it arrives and writes none of the tasks' files itself: a builder builds each task's code and tests in the worktree it's given, and a reviewer reviews each change. The [Core Rules](skills/core-rules/SKILL.md) say how to work with them.
 
 ## Workflow
 
