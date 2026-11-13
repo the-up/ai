@@ -1,8 +1,8 @@
 ---
-name: reviewer-opus-medium
-description: "Reviews one task's change on Opus at medium effort, in the worktree its prompt names, for the session that launched it, and reports what to fix. It changes no files and runs no checks; the session runs git, the checks, the PR, and the merge. The only reviewer: use it for every change."
+name: reviewer-opus-high
+description: "Reviews one task's change on Opus at high effort, in the worktree its prompt names, for the session that launched it, and reports what to fix. It changes no files and runs no checks; the session runs git, the checks, the PR, and the merge. The only reviewer: use it for every change."
 model: opus
-effort: medium
+effort: high
 disallowedTools: Agent, Edit, Write, NotebookEdit
 skills:
   - playbook:architecture-and-code
