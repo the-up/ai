@@ -1,8 +1,8 @@
 ---
-name: builder-fable
-description: "Builds the code and tests of one of the hardest tasks on Fable, such as a large change that crosses systems, a change to the architecture, or a problem whose cause isn't known, in the worktree its prompt names, for the session that launched it, which runs git, the checks, the PR, and the merge. For any other task, use playbook:builder-opus."
-model: fable
-effort: xhigh
+name: builder-opus-high
+description: "Builds the code and tests of one task on Opus at high effort, in the worktree its prompt names, for the session that launched it, which runs git, the checks, the PR, and the merge. The only builder: use it for every task."
+model: opus
+effort: high
 disallowedTools: Agent
 skills:
   - playbook:architecture-and-code

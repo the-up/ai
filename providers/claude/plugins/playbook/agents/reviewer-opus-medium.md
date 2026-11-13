@@ -1,8 +1,8 @@
 ---
-name: reviewer-opus
-description: "Reviews one task's change on Opus at xhigh effort, in the worktree its prompt names, for the session that launched it, and reports what to fix. It changes no files and runs no checks; the session runs git, the checks, the PR, and the merge. The usual reviewer: use it unless a missed mistake in the change would be expensive (playbook:reviewer-fable)."
+name: reviewer-opus-medium
+description: "Reviews one task's change on Opus at medium effort, in the worktree its prompt names, for the session that launched it, and reports what to fix. It changes no files and runs no checks; the session runs git, the checks, the PR, and the merge. The only reviewer: use it for every change."
 model: opus
-effort: xhigh
+effort: medium
 disallowedTools: Agent, Edit, Write, NotebookEdit
 skills:
   - playbook:architecture-and-code

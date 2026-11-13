@@ -5,8 +5,7 @@ Up Solutions' development rules and practices for AI coding agents, for the memb
 The `playbook` plugin:
 
 - provides each rule as a `playbook:<name>` skill,
-- provides two builder subagents, each named after the model it runs on and each of which builds one task's code and tests for the session that orchestrates it: `playbook:builder-opus` for most tasks and `playbook:builder-fable` for the hardest ones,
-- provides two reviewer subagents, named the same way, which review each task's change at the `xhigh` effort level and change no files: `playbook:reviewer-opus` for most changes and `playbook:reviewer-fable` for a change where a missed mistake is expensive,
+- provides a builder and a reviewer subagent, each named after its role, its model, and its effort level: `playbook:builder-opus-high` builds one task's code and tests on Opus at the `high` effort level for the session that orchestrates it, and `playbook:reviewer-opus-medium` reviews each task's change on Opus at the `medium` effort level and changes no files,
 - provides `scripts/watch-updates.sh`, which the Live Task Updates rule runs through the Monitor tool to watch GitHub, GitLab, Jira, Linear, or ClickUp for new updates,
 - adds the `AGENTS.md` index to the context at the start of every session and after compaction.
 
