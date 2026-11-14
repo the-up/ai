@@ -16,9 +16,9 @@ The `playbook` plugin:
 | Pilot | The session that plans each task, orchestrates the builders and the reviewers, and runs git, the checks, and the PRs | You | Fable at `high`; Opus at `xhigh` when the Fable limit runs out |
 | Builder | Writes one task's code and tests | The pilot, as `playbook:builder-opus-xhigh` | Opus at `xhigh` |
 | Reviewer | Reviews one task's change and changes no files | The pilot, as `playbook:reviewer-opus-high` | Opus at `high` |
-| Moderator | The session that watches live streams, such as mail, Jira, GitHub, Slack, or a tool's own live stream, and passes what arrives to the other open sessions | You | Sonnet at `medium` |
+| Moderator | The session that watches live streams, such as mail, Jira, GitHub, Slack, or a tool's own live stream, and passes what arrives to the other open sessions | You | Sonnet at `high` |
 
-The plugin sets the model and the effort level of the builder and the reviewer in their definitions. It can't set them for a session: you choose the pilot's and the moderator's when you start them, with `/model` and `/effort`. Claude Code's default effort level for these models is `medium`, so set the level yourself.
+The plugin sets the model and the effort level of the builder and the reviewer in their definitions. It can't set them for a session: you choose the pilot's and the moderator's with `--model` and `--effort` when you start them, or with `/model` and `/effort` in the session. Claude Code's default effort level for these models is `medium`, so set the level yourself.
 
 ### Why these
 
@@ -28,7 +28,7 @@ The choices come from a comparison of Claude Fable 5.2, Opus 5.5, Sonnet 5.5, an
 - **Reviewer on Opus at `high`:** in Anthropic's defect-search measurement, Opus 5.5 reaches an F1 score of 0.489 at `low`, 0.827 at `medium`, and 0.850 at `high`. On Scale's HLE-Diamond its calibration error is 7.1, against 36.8 for Sonnet 5.5.
 - **Pilot on Fable at `high`:** Fable 5.2 leads Opus 5.5 on Scale's HLE-Diamond, 72.4% to 55.0%, and on its Remote Labor Index, 41.25% to 21.25%. On FrontierCode 2.0 it scores 38.8% at `medium`, 46.2% at `high`, and 50.2% at `xhigh`, and Anthropic's effort guide says to start it at `high`.
 - **Opus at `xhigh` when the Fable limit runs out:** on Anthropic's SWE-bench Pro subset, Opus 5.5 at `xhigh` solves 96.5% of the tasks and Fable 5.2 at `high` 96.3%. On FrontierCode 2.0 they score 44.7% and 46.2%.
-- **Moderator on Sonnet at `medium`:** Anthropic describes Sonnet 5.5 as the best combination of speed and intelligence, and its effort guide starts well-specified multistep tool use at `medium` and latency-sensitive work at `medium` or `low`. No source measures this role directly.
+- **Moderator on Sonnet at `high`:** Anthropic describes Sonnet 5.5 as the best combination of speed and intelligence. Its effort guide starts well-specified multistep tool use at `medium` and moves to `high` for harder or longer work; a moderator's session stays open all day and decides for each update who needs it, so it runs at `high`. No source measures this role directly.
 
 ### Sources for the models
 
@@ -47,6 +47,41 @@ The comparison is written up in two pages. They are Claude artifacts that are pr
 - [Push events into a running session with channels](https://code.claude.com/docs/en/channels) and [Message your other Claude Code sessions](https://code.claude.com/docs/en/cross-session-messaging), Claude Code docs: how events reach a session and how sessions message each other.
 - [FrontierCode Leaderboard](https://cognition.com/frontiercode) and [FrontierCode 2.0](https://cognition.com/blog/frontier-code-2.0), Cognition, 2026-10-27, rescored on 2026-11-11: the score and the cost of each model at each effort level, and how effort changes thoroughness and scope.
 - [Scale leaderboards](https://labs.scale.com/leaderboard), Scale: [SWE Atlas](https://labs.scale.com/leaderboard/swe-atlas?tab=overall), [SWE-Bench Pro V2](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=full), [HLE-Diamond](https://labs.scale.com/leaderboard/hle-diamond), [Remote Labor Index](https://labs.scale.com/leaderboard/rli), [HiL-Bench](https://labs.scale.com/leaderboard/hil), [MCP Atlas](https://labs.scale.com/leaderboard/mcp_atlas), [MultiChallenge](https://labs.scale.com/leaderboard/multichallenge?tab=large), and [Fortress](https://labs.scale.com/leaderboard/fortress).
+
+## Sessions, history, and memory
+
+- Start a new session for each day or each piece of work, and give it a name. A new session starts with only the instructions in its context:
+
+  ```bash
+  claude -n <name> --model fable --effort high
+  ```
+
+- Resume a session by its name to continue its conversation:
+
+  ```bash
+  claude --resume <name>
+  ```
+
+  Resuming sends the whole conversation again. After a break longer than the prompt cache lifetime, one hour on a subscription within plan usage and five minutes otherwise, the first message reprocesses all of it as uncached input. Every later message carries it too until it's compacted, and compaction drops detail. So resume to finish work that stopped, not to start the day. When several sessions have the same name, the name opens the session picker instead of resuming one, so give each session its own name.
+
+- The [Machine Setup](skills/machine-setup/SKILL.md) rules keep session transcripts on the computer for seven days; keeping them costs nothing, only resuming one does. `/resume` opens the session picker, where `/` searches and `Space` previews a session. For a question that the task, the PR, or the repository doesn't answer, ask an old session without opening it. That's a resume too: it sends that whole conversation once, so it costs what a resume costs:
+
+  ```bash
+  claude -p --resume <session-id> "<question>"
+  ```
+
+- What has to outlive that goes where every session and every computer can read it: the task's comments, the PR, and the repository's instructions, as the [Task Management](skills/task-management/SKILL.md) and [Repository Structure](skills/repository-structure/SKILL.md) rules describe.
+- The Machine Setup rules keep auto memory off, because it lives on one computer, nobody reviews it, builders and reviewers don't get it, and the first 200 lines or 25 KB of its `MEMORY.md` load into every session.
+- To keep usage low, run `/clear` between unrelated pieces of work, which costs nothing; see what fills the context with `/context`; turn off the connectors and MCP servers a project doesn't use; and keep the repository's index short.
+
+### Sources for sessions and memory
+
+- [Memory](https://code.claude.com/docs/en/memory), Claude Code docs: how `CLAUDE.md`, `AGENTS.md`, rules, and imports load, the Project instructions setting, and what auto memory stores and loads.
+- [Sessions](https://code.claude.com/docs/en/sessions), Claude Code docs: naming, resuming, and finding sessions, and asking a session a question without opening it.
+- [Costs](https://code.claude.com/docs/en/costs), Claude Code docs: what uses tokens and how to keep usage low.
+- [Prompt caching](https://code.claude.com/docs/en/prompt-caching), Claude Code docs: the cache lifetime, and what a resumed session costs after a break longer than it.
+- [Context window](https://code.claude.com/docs/en/context-window), Claude Code docs: what fills the context, and what comes back after compaction.
+- [Subagents](https://code.claude.com/docs/en/sub-agents), Claude Code docs: what a subagent loads, and that it doesn't get the conversation or the auto memory.
 
 ## Sources
 

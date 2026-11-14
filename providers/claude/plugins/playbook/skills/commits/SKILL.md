@@ -12,7 +12,8 @@ description: "Commit message rules: the header format (task key and imperative s
 - Write footers as `Token: value`: `BREAKING CHANGE: <description>` for a backward-incompatible change, `Refs: <additional-task-key>`, and trailers that the repository's tools require, such as `Signed-off-by:`. Never add Claude attribution, as the [Core Rules](../core-rules/SKILL.md) say.
 - For a revert, use the message Git generates: the header `Revert "<reverted header>"` and the body `This reverts commit <hash>.`
 - Each commit contains one logical change.
-- If the repository uses another format for commits, branches, or PR titles (for example Conventional Commits), follow it and propose the switch as separate work.
+- A repository uses another format for commits, branches, or PR titles, such as Conventional Commits, only when something states or enforces it: its instructions, or a validator such as commitlint, a Git hook, or a CI check. Then follow that format and propose the switch to this one as separate work.
+- The Git history alone doesn't set the format: earlier commits in another style, such as a `feat:` prefix, aren't a rule, so don't copy them; use this format. When recent commits by authors other than the user follow another style and nothing states or enforces it, ask the user once which format the repository keeps, and record the answer in the repository's instructions as a standing instruction, as the [Task Management](../task-management/SKILL.md) rules describe, so that no later session has to ask again. The user's own commits, including the ones an agent made for the user, never raise this question.
 
 Examples:
 
