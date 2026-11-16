@@ -5,7 +5,7 @@ description: "A separate Git worktree for every task, created from the repositor
 
 # Worktrees and Branches
 
-- Develop every task in its own Git worktree; don't work in the main clone. Only you, the builder you give the task to, and the reviewer of its change work in a task's worktree; don't share it with other sessions or agents.
+- Develop every task in its own Git worktree; don't work in the main clone. Only you work in a task's worktree; don't share it with other sessions.
 - Create the worktrees from the repository's main clone: the clone of the repository in a folder named `<repo>` (check its `origin` URL). If there's none, clone the repository once into the session's root folder as `<repo>`. In the main clone, run only the `fetch`, `worktree`, and `branch` commands in these rules; leave its checked-out branch and local changes as they are, and don't delete it, because other sessions and their worktrees depend on it.
 - Determine the main branch from the remote repository. Fetch it in the main clone, then add the worktree next to the main clone as `<repo>-<TASK-KEY>`, or as `<repo>-<slug>` when there's no task, on a new task branch that starts from the remote main branch:
 
@@ -32,7 +32,7 @@ description: "A separate Git worktree for every task, created from the repositor
 
   When the main clone has no local branch of that name, Git creates it from `origin/<branch>` and sets it to track that branch. When the worktree or a local branch for the task already exists on this computer and the task branch has moved on the remote, bring it up to date with `git -C <repo>-<TASK-KEY> pull --ff-only` before you continue; when it can't fast-forward, don't force anything, and ask the user.
 
-- A new worktree contains only tracked files: generate `.env` in it according to the [Environment Variables](../environment-variables/SKILL.md) rules, and install the dependencies before a builder starts in it.
+- A new worktree contains only tracked files: generate `.env` in it according to the [Environment Variables](../environment-variables/SKILL.md) rules, and install the dependencies before you start work in it.
 - Commit only to the task branch; don't commit directly to the main branch or a protected branch. Git checks out a branch in only one worktree at a time, so don't switch the task worktree to the main branch.
 - All worktrees share one stash. To set work aside, commit it to the task branch instead of using `git stash`, so that another session doesn't apply or drop it.
 - Name the branch `feature/<TASK-KEY>-<slug>`, or `feature/<slug>` when there's no task; the slug is short, lowercase kebab-case. The name must match this regex:

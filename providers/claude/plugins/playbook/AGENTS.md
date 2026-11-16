@@ -4,7 +4,7 @@ The workflow rules apply to every task, in this order. The topic rules apply whe
 
 Each rule is also a skill in the `playbook` plugin, named after its folder (for example `playbook:core-rules` for `skills/core-rules/SKILL.md`). When the plugin is installed, load the rules as skills.
 
-The plugin also has one builder subagent and one reviewer subagent, each named after its role, the model it runs on, and its effort level: `playbook:builder-opus-xhigh` and `playbook:reviewer-opus-high`. A session takes every task and question as it arrives and writes none of the tasks' files itself: a builder builds each task's code and tests in the worktree it's given, and a reviewer reviews each change. The [Core Rules](skills/core-rules/SKILL.md) say how to work with them.
+One session, the pilot, does every task from start to finish: it plans the task, writes its code and its tests, runs the checks, opens the PR, merges it, and updates the task. It starts no subagents and runs no agents in parallel, and a task's change has no review step. The [Core Rules](skills/core-rules/SKILL.md) say how.
 
 ## Workflow
 

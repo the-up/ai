@@ -58,39 +58,9 @@ for plugin in "$plugins_dir"/*/; do
     fi
   done
 
-  for file in "$plugin"/agents/*.md; do
-    stem=$(basename "$file" .md)
-    frontmatter=$(awk 'NR == 1 { if ($0 != "---") exit; next } $0 == "---" { exit } { print }' "$file")
-    name=$(sed -n 's/^name: *//p' <<< "$frontmatter")
-    name=${name#\"}
-    name=${name%\"}
-    model=$(sed -n 's/^model: *//p' <<< "$frontmatter")
-    model=${model#\"}
-    model=${model%\"}
-    effort=$(sed -n 's/^effort: *//p' <<< "$frontmatter")
-    effort=${effort#\"}
-    effort=${effort%\"}
-    case $model in
-      '' | fable | opus | sonnet | haiku | inherit) ;;
-      *) fail "$file" "model must be an alias (fable, opus, sonnet, haiku) or inherit, not $model" ;;
-    esac
-    if [ "$name" != "$stem" ]; then
-      fail "$file" "name must be $stem"
-    fi
-    if [ -z "$model" ] || [ -z "$effort" ]; then
-      fail "$file" "must set model and effort, so that its name can end with them"
-    elif [[ $name != *"-$model-$effort" ]]; then
-      fail "$file" "name must end with -$model-$effort, its model and effort"
-    fi
-    case $name in
-      builder-*) expected=builder-opus-xhigh ;;
-      reviewer-*) expected=reviewer-opus-high ;;
-      *) expected=$name ;;
-    esac
-    if [ "$name" != "$expected" ]; then
-      fail "$file" "name must be $expected: a ${name%%-*} runs only on Opus at ${expected##*-} effort"
-    fi
-  done
+  if [ -e "$plugin/agents" ]; then
+    fail "$plugin/agents" "must not exist: one session does every task, so a plugin ships no subagents"
+  fi
 
   if [ -f "$index" ] && [ "$(wc -m < "$index")" -gt 10000 ]; then
     fail "$index" "must be at most 10000 characters, the limit for hook output"
