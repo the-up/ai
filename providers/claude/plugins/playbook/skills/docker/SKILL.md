@@ -1,11 +1,11 @@
 ---
 name: docker
-description: "Docker and Docker Compose rules: compose.yml at the repository root, a folder under .docker/ with a Dockerfile for every service, services named after the software they run, local and prod stages and Compose files, Compose project names, env_file, local port choice, conflicts between worktrees, pinned image versions, and removing resources after merge. Load when working with Dockerfiles, Compose, or containers."
+description: "Docker and Docker Compose rules: compose.yml at the repository root, a folder under .docker/ with a Dockerfile for every service, services named after the software they run, local and prod stages and Compose files, Compose project names, env_file, local port choice, conflicts between worktrees, pinned image versions, RustFS as the local stand-in for AWS S3, and removing resources after merge. Load when working with Dockerfiles, Compose, or containers."
 ---
 
 # Docker
 
-- Use Docker when it's needed, especially for local development services.
+- Use Docker when it's needed, especially for local development services. For a PHP project, recommend Lerd first and keep Docker as the second way, as the [Local Environment](../local-environment/SKILL.md) rules describe.
 - Keep the Compose file at the repository root as `compose.yml`, so that `docker compose` works there without `-f`. Give every service a folder under `.docker/` with the service's name, holding its `Dockerfile` and its configuration files, and build the service from that Dockerfile, even when the Dockerfile only starts from the pinned upstream image (for example `FROM mariadb:10.11.19`). Reference an image with `image:` only when another repository builds and publishes it.
 
   ```text
@@ -46,6 +46,7 @@ description: "Docker and Docker Compose rules: compose.yml at the repository roo
 - Start, stop, and remove only your own worktree's Compose project; don't stop or delete the containers, volumes, and networks of other worktrees and projects without approval.
 - Worktrees of the same repository use the same host ports. If a port is taken, tell the user which project or process uses it; if the user approves, stop it (a Compose project with `docker compose -p <project> stop`), then start your own project.
 - During post-merge cleanup, before removing the task worktree, remove the Compose project together with its containers, networks, volumes, and images with `docker compose down --volumes --rmi all --remove-orphans`; also delete the containers and volumes you started outside Compose for the task. The networks of projects that aren't removed fill Docker's address pool, and new Compose projects can't start.
+- When the application stores files in AWS S3, run RustFS as its local stand-in: a `rustfs` service built from `.docker/rustfs/Dockerfile`, which starts from the pinned `rustfs/rustfs` image, with its data in the `rustfs-data` volume. RustFS serves the S3 API on port 9000 and its console on port 9001, and reads its credentials from `RUSTFS_ACCESS_KEY` and `RUSTFS_SECRET_KEY`. Don't use SeaweedFS, MinIO, or LocalStack for it; where a project runs one of them, replace it with RustFS in a task opened for that.
 - Keep `.env*`, `.git`, dependency, and build folders out of the build context with the `.dockerignore` at the repository root.
 - Use base images with pinned versions, not `latest`; use the same version locally and in prod. In the prod image, use a multi-stage build and a non-root user.
 - Define Compose commands in the project's script mechanism (for example `package.json`, `composer.json`, `Makefile`).

@@ -81,7 +81,7 @@ The comparison is written up in two pages. They are Claude artifacts that are pr
 
 ## Sources
 
-The topic rules draw on experience and on the sources that each rule lists at its end: [Artifacts](skills/artifacts/SKILL.md), [Feature Flags](skills/feature-flags/SKILL.md), [Public Pages](skills/public-pages/SKILL.md), [Rendering](skills/rendering/SKILL.md), [Rewrites and Rollouts](skills/rewrites-and-rollouts/SKILL.md), [UI](skills/ui/SKILL.md), and [Web Performance](skills/web-performance/SKILL.md).
+The topic rules draw on experience and on the sources that each rule lists at its end: [Artifacts](skills/artifacts/SKILL.md), [Feature Flags](skills/feature-flags/SKILL.md), [Local Environment](skills/local-environment/SKILL.md), [Public Pages](skills/public-pages/SKILL.md), [Rendering](skills/rendering/SKILL.md), [Rewrites and Rollouts](skills/rewrites-and-rollouts/SKILL.md), [UI](skills/ui/SKILL.md), and [Web Performance](skills/web-performance/SKILL.md).
 
 ## Installation
 
