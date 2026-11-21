@@ -26,6 +26,7 @@ One session, the pilot, does every task from start to finish: it plans the task,
 
 - [Repository Structure](skills/repository-structure/SKILL.md)
 - [Environment Variables](skills/environment-variables/SKILL.md)
+- [Local Environment](skills/local-environment/SKILL.md)
 - [Docker](skills/docker/SKILL.md)
 - [Architecture and Code](skills/architecture-and-code/SKILL.md)
 - [Rendering](skills/rendering/SKILL.md)
