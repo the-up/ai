@@ -56,11 +56,19 @@ description: "Local development environment of PHP projects: the order on each o
   lerd stop
   ```
 
-  Turn off Lerd's tray app in Task Manager under Startup apps, and remove `%LOCALAPPDATA%\lerd\bin` from the user `PATH` by hand, because `lerd path:disable` doesn't change the Windows `PATH`. Remove Lerd's MCP server from Claude Code too, because its instructions tell every session that the projects run on Lerd:
+  Lerd otherwise starts again inside WSL every time WSL starts, with its DNS, its dashboard, its watcher, and every service container, so turn that off:
 
   ```powershell
-  claude mcp remove lerd -s user
+  lerd autostart disable
   ```
+
+  Remove Lerd from Claude Code and the other assistants too, because its MCP server, its `lerd` skill, and its instructions tell every session that the projects run on Lerd. `lerd mcp:disable-global` removes what `lerd mcp:enable-global` wrote, in Windows and in WSL:
+
+  ```powershell
+  lerd mcp:disable-global
+  ```
+
+  Then turn off Lerd's tray app in Task Manager under Startup apps, and remove `%LOCALAPPDATA%\lerd\bin` from the user `PATH` by hand, because `lerd path:disable` doesn't change the Windows `PATH`.
 
 ## Lerd
 
