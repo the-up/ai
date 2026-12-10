@@ -5,7 +5,7 @@ description: "Docker and Docker Compose rules: compose.yml at the repository roo
 
 # Docker
 
-- Use Docker when it's needed, especially for local development services. For a PHP project, recommend Lerd first and keep Docker as the second way, as the [Local Environment](../local-environment/SKILL.md) rules describe.
+- Use Docker when it's needed, especially for local development services. For a PHP project, recommend the local environments that the [Local Environment](../local-environment/SKILL.md) rules name first, Laravel Herd and then Lerd on Windows and Lerd on macOS and Linux, and keep Docker as the last way.
 - Keep the Compose file at the repository root as `compose.yml`, so that `docker compose` works there without `-f`. Give every service a folder under `.docker/` with the service's name, holding its `Dockerfile` and its configuration files, and build the service from that Dockerfile, even when the Dockerfile only starts from the pinned upstream image (for example `FROM mariadb:10.11.19`). Reference an image with `image:` only when another repository builds and publishes it.
 
   ```text

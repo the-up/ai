@@ -1,15 +1,70 @@
 ---
 name: local-environment
-description: "Local development environment: Lerd for PHP projects such as Laravel in place of Laravel Herd, Lerd before Docker on Windows, a project that offers both Lerd and Docker Compose, installing Lerd, setting a project up step by step without lerd setup --all, the committed .lerd.yaml, Lerd's services and the values it writes into .env, RustFS as the local stand-in for AWS S3 under both Lerd and Docker, Lerd's MCP server, and Git worktrees under Lerd. Load when setting up or changing a project's local environment, its local services, or its setup instructions."
+description: "Local development environment of PHP projects: the order on each operating system, Laravel Herd then Lerd then Docker on Windows and Lerd then Docker on macOS and Linux, installing Herd and activating Herd Pro, the limits of Herd's Windows PHP, Herd Pro's services and their ports, setting a project up under Herd, moving a Windows computer from Lerd to Herd, installing Lerd, setting a project up with Lerd step by step without lerd setup --all, the committed .lerd.yaml, Lerd's services and the values it writes into .env, RustFS as the local stand-in for AWS S3, the MCP servers of Herd and Lerd, and Git worktrees under Herd and Lerd. Load when setting up or changing a project's local environment, its local services, or its setup instructions."
 ---
 
 # Local Environment
 
-- For the local environment of a PHP project, such as Laravel, Symfony, or WordPress, recommend [Lerd](https://lerd.sh). It serves each project at `https://<site>.test` with its own PHP and Node.js versions, and runs the databases and services the project needs as rootless Podman containers, on Linux, on macOS, and on Windows through WSL2. Don't recommend Laravel Herd; where a project's instructions set up Herd, propose replacing them with Lerd as separate work.
-- On Windows, recommend Lerd before Docker for a PHP project. Its installer sets up WSL2, an Ubuntu distro, Podman, and the Windows integration, so that the sites open in Windows browsers with a trusted certificate and `lerd`, `php`, and `composer` work from any Windows terminal. Lerd's documentation says that file access under `C:\` is many times slower than on the Linux disk, so tell the user when a project sits under `C:\`. In a trial on Windows, pages that took 7 to 18 seconds from a Docker bind mount took under half a second under Lerd.
+- Choose the local environment of a PHP project, such as Laravel, Symfony, or WordPress, by the operating system of the computer:
+  - **Windows:** [Laravel Herd](https://herd.laravel.com/windows) first, [Lerd](https://lerd.sh) second, and Docker last. Herd runs PHP, nginx, and Node.js as native Windows programs, so a project stays under `C:\` and a `php` call doesn't go through WSL, and Herd Pro adds the databases and the other services a project needs. Herd writes each site's `.test` domain into the hosts file, which doesn't depend on DNS. Lerd runs PHP in a container inside WSL2: in a trial, each `php` call from Windows took about 2.5 seconds, and when something on the computer intercepts DNS, such as a VPN or a DNS filter, Lerd's `.test` domains don't resolve in Windows browsers.
+  - **macOS and Linux:** Lerd first and Docker second. Don't recommend Laravel Herd there; where a project's instructions set up Herd for macOS or Linux, propose replacing them with Lerd as separate work.
+- A project may offer more than one way, in this order, with Docker Compose as the [Docker](../docker/SKILL.md) rules describe. Keep them in step when you change one: the same PHP, Node.js, database, and service versions as prod, and the same environment variable names.
+
+## Laravel Herd on Windows
+
+- When Herd isn't installed, install it with the user's approval from [its download page](https://herd.laravel.com/download/windows), which serves the latest release; the `winget` package `BeyondCode.Herd` can lag behind it, and in a trial it offered 1.30.0 while the download page served 2.4.0. Before you run the installer, check with `Get-AuthenticodeSignature` that Beyond Code GmbH signed it. The installer needs administrator rights, for the HerdHelper service that writes the hosts file. A silent install with `/S` skips Herd's first-run setup, which downloads PHP and Node.js, so open Herd afterwards and finish it.
+- When the user has a Herd Pro license, activate it in Herd's settings under Herd Pro, with the license key and the email it's registered to, from the user's 1Password.
+- Herd's PHP is a Windows build without `pcntl` and `posix`, so Laravel Horizon, `php artisan pail`, and Octane with Swoole don't run under it. Windows also doesn't tell file names apart by case, so a class name in the wrong case works locally and fails on a Linux server. When a change depends on one of these, or on parity with prod, run it under Lerd or Docker.
+- Use Herd Pro's services instead of installing a database or a cache on the computer, with the versions that prod runs. Each service has its own port, so several versions run side by side, and the MariaDB services accept `root` without a password. Herd's [version matrix](https://herd.laravel.com/docs/windows/herd-pro-services/service-versions) doesn't hold every version, for example MariaDB 11.4: take the closest one and say so in the project's README. An agent creates a service without prompts:
+
+  ```powershell
+  herd services:create mariadb --name=mariadb-10-11 --port=3306 --service-version=10.11 -n
+  ```
+
+- Herd starts RustFS with its console on the service's port plus one, so a RustFS service on port 9000 takes port 9001, where Herd's own API listens, and every `herd` command then fails with `Herd Pro is required to use services.` or `Herd API: HTTP 403`. Create RustFS on another port, such as 9100, whose console takes 9101.
+- Herd Pro's mail server catches the application's mail on port 2525 once it's turned on in Herd's settings under Mail; `herd mail:config` prints the `.env` values that send mail into it.
+- Set a project up in its folder: `herd link` serves it at `http://<site>.test`, `herd isolate` pins its PHP version, `herd secure` serves it over HTTPS, and `herd site:services` with a category and a service name points the matching `.env` values at that Herd service:
+
+  ```powershell
+  herd link <site>
+  ```
+
+  ```powershell
+  herd isolate 8.3
+  ```
+
+  ```powershell
+  herd secure
+  ```
+
+  ```powershell
+  herd site:services database mariadb-10-11
+  ```
+
+- Herd ships an MCP server, `herd-mcp.phar` in `%USERPROFILE%\.config\herd\bin`. Use it before the CLI, as the [Service Access](../service-access/SKILL.md) rules say, and register it for Claude Code at user scope with the full path of the file:
+
+  ```powershell
+  claude mcp add herd -s user -- cmd /c php C:/Users/<user>/.config/herd/bin/herd-mcp.phar
+  ```
+
+- Herd serves a Git worktree of a site as a workspace at `<branch>.<site>.test` once you run `herd workspace` in the worktree, created as the [Worktrees and Branches](../worktrees-and-branches/SKILL.md) rules describe. It copies the site's `.env` and shares the site's database by default; its `--database` option takes `clone` or `empty` instead.
+- When a Windows computer moves from Lerd to Herd, export Lerd's databases with `lerd db:export` first, then stop Lerd, because both bind ports 80 and 443. Lerd stays installed, with its data:
+
+  ```powershell
+  lerd stop
+  ```
+
+  Turn off Lerd's tray app in Task Manager under Startup apps, and remove `%LOCALAPPDATA%\lerd\bin` from the user `PATH` by hand, because `lerd path:disable` doesn't change the Windows `PATH`. Remove Lerd's MCP server from Claude Code too, because its instructions tell every session that the projects run on Lerd:
+
+  ```powershell
+  claude mcp remove lerd -s user
+  ```
+
+## Lerd
+
+- Lerd serves each project at `https://<site>.test` with its own PHP and Node.js versions, and runs the databases and services the project needs as rootless Podman containers, on Linux, on macOS, and on Windows through WSL2. On Windows, its installer sets up WSL2, an Ubuntu distro, Podman, and the Windows integration, so that the sites open in Windows browsers with a trusted certificate and `lerd`, `php`, and `composer` work from any Windows terminal. Lerd's documentation says that file access under `C:\` is many times slower than on the Linux disk, so tell the user when a project sits under `C:\`. In a trial on Windows, pages that took 7 to 18 seconds from a Docker bind mount took under half a second under Lerd.
 - Lerd keeps the PHP version inside the range its definition of the framework allows, whatever `.lerd.yaml` pins: in a trial it served a Laravel 8 application on PHP 8.1 although the project pinned 8.3. Check the version with `lerd which` after linking, and when it differs from prod, say so in the project's README and name Docker as the way that matches prod.
-- A project may offer both ways: Lerd first, and Docker Compose second, as the [Docker](../docker/SKILL.md) rules describe. Keep the two in step when you change one: the same PHP, Node.js, database, and service versions as prod, and the same environment variable names.
-- When Lerd isn't installed, install it with the user's approval as its installation page describes for the operating system. Lerd's nginx binds ports 80 and 443, so it can't start while Laravel Herd or another local stack listens on them: tell the user which process holds the ports, and propose removing Herd.
+- When Lerd isn't installed, install it with the user's approval as its installation page describes for the operating system. Lerd's nginx binds ports 80 and 443, so it can't start while Herd or another local stack listens on them: tell the user which process holds the ports. On macOS and Linux, propose removing Herd; on Windows, stop the environment that the project doesn't use.
 - Set a project up with Lerd's own commands, each run in the project's folder. A person can use the wizards: `lerd link` registers the site, `lerd init` asks for the PHP and Node.js versions, the database, the services, and the workers and saves the answers to `.lerd.yaml`, and `lerd setup` offers the steps to run. An agent can't answer a wizard, so it writes `.lerd.yaml` and runs the steps one by one:
 
   ```bash
@@ -46,8 +101,8 @@ description: "Local development environment: Lerd for PHP projects such as Larav
 
 - Leave `.env`, the backup `.env.before_lerd`, and the personal `.env.lerd_override` out of Git. Lerd adds the last two to `.gitignore` on every computer, so commit those two lines once.
 - Use Lerd's own services instead of installing a database or a cache on the computer: MySQL, PostgreSQL, Redis, Meilisearch, RustFS, and Mailpit are built in, and presets add others, such as MariaDB. Choose the versions that prod runs. `lerd env` writes each service's host, port, and credentials into `.env`, so don't write them by hand.
-- Use RustFS as the local stand-in for AWS S3, under Lerd and under Docker alike. Under Lerd, it's the `rustfs` service, which creates a bucket for each site. Give that service an address that the application and the browser both reach, with `lerd service domain rustfs rustfs`, which serves it at `https://rustfs.test`: a signed link to a private file then opens in the browser. Lerd makes a site's bucket public, so locally a private file is readable without a signature. Under Docker, it's a `rustfs` service built from the pinned `rustfs/rustfs` image, as the Docker rules describe. Don't recommend SeaweedFS, MinIO, or LocalStack for it; where a project runs one of them, replace it with RustFS in a task opened for that.
-- Lerd ships an MCP server that runs framework commands, starts services and workers, and reads logs. Use it before the CLI, as the [Service Access](../service-access/SKILL.md) rules say. Register it once for the user's assistants:
+- Use RustFS as the local stand-in for AWS S3, under Herd, Lerd, and Docker alike. Under Herd, it's Herd Pro's `rustfs` service, on a port other than 9000 as described above. Under Lerd, it's the `rustfs` service, which creates a bucket for each site. Give that service an address that the application and the browser both reach, with `lerd service domain rustfs rustfs`, which serves it at `https://rustfs.test`: a signed link to a private file then opens in the browser. Lerd makes a site's bucket public, so locally a private file is readable without a signature. Under Docker, it's a `rustfs` service built from the pinned `rustfs/rustfs` image, as the Docker rules describe. Don't recommend SeaweedFS, MinIO, or LocalStack for it; where a project runs one of them, replace it with RustFS in a task opened for that.
+- Lerd ships an MCP server that runs framework commands, starts services and workers, and reads logs. Use it before the CLI, as the Service Access rules say. Register it once for the user's assistants:
 
   ```bash
   lerd mcp:enable-global
@@ -55,6 +110,6 @@ description: "Local development environment: Lerd for PHP projects such as Larav
 
   Don't run `lerd mcp:inject` in a repository unless the user asks: it writes configuration and instruction files for every assistant it supports into the repository and merges its own text into `AGENTS.md`.
 
-- Lerd serves each Git worktree of a linked site at its own subdomain, `https://<branch>.<site>.test`, so a task's worktree, created as the [Worktrees and Branches](../worktrees-and-branches/SKILL.md) rules describe, needs no second setup of the site.
+- Lerd serves each Git worktree of a linked site at its own subdomain, `https://<branch>.<site>.test`, so a task's worktree needs no second setup of the site.
 
-Sources: [Installation](https://lerd.sh/getting-started/installation), [Lerd for Windows](https://lerd.sh/getting-started/windows), [Services](https://lerd.sh/usage/services), [AI Integration (MCP)](https://lerd.sh/features/mcp), and [Git Worktrees](https://lerd.sh/features/git-worktrees), Lerd; [Install and configure RustFS with Docker](https://docs.rustfs.com/installation/docker/), RustFS.
+Sources: [Installation](https://herd.laravel.com/docs/windows/getting-started/installation), [Services](https://herd.laravel.com/docs/windows/herd-pro-services/services), [Version Matrix](https://herd.laravel.com/docs/windows/herd-pro-services/service-versions), [Command Line](https://herd.laravel.com/docs/windows/advanced-usage/command-line), [AI Integrations](https://herd.laravel.com/docs/windows/advanced-usage/ai-integrations), [Workspaces](https://herd.laravel.com/docs/windows/sites/workspaces), and [Common Issues](https://herd.laravel.com/docs/windows/troubleshooting/common-issues), Laravel Herd; [Installation](https://lerd.sh/getting-started/installation), [Lerd for Windows](https://lerd.sh/getting-started/windows), [Services](https://lerd.sh/usage/services), [AI Integration (MCP)](https://lerd.sh/features/mcp), and [Git Worktrees](https://lerd.sh/features/git-worktrees), Lerd; [Install and configure RustFS with Docker](https://docs.rustfs.com/installation/docker/), RustFS.
