@@ -23,14 +23,10 @@ description: "Local development environment of PHP projects: the order on each o
 
 - Herd starts RustFS with its console on the service's port plus one, so a RustFS service on port 9000 takes port 9001, where Herd's own API listens, and every `herd` command then fails with `Herd Pro is required to use services.` or `Herd API: HTTP 403`. Create RustFS on another port, such as 9100, whose console takes 9101.
 - Herd Pro's mail server catches the application's mail on port 2525 once it's turned on in Herd's settings under Mail; `herd mail:config` prints the `.env` values that send mail into it.
-- Set a project up in its folder: `herd link` serves it at `http://<site>.test`, `herd isolate` pins its PHP version, `herd secure` serves it over HTTPS, and `herd site:services` with a category and a service name points the matching `.env` values at that Herd service:
+- Set a project up in the task's worktree, created as the [Worktrees and Branches](../worktrees-and-branches/SKILL.md) rules describe, not in the main clone. In the worktree, `herd link` serves it at `http://<folder>.test`, so that each task has its own address, and points `APP_URL` in its `.env` at that address; its `--isolate` option pins the PHP version that prod runs. `herd secure` serves the site over HTTPS, and `herd site:services` with a category and a service name points the matching `.env` values at that Herd service:
 
   ```powershell
-  herd link <site>
-  ```
-
-  ```powershell
-  herd isolate 8.3
+  herd link --isolate=8.3
   ```
 
   ```powershell
@@ -41,13 +37,19 @@ description: "Local development environment of PHP projects: the order on each o
   herd site:services database mariadb-10-11
   ```
 
+- Before you remove the worktree, run `herd unlink` in it, which stops serving it and drops its PHP version and its HTTPS. Herd's MCP server can link a site but can't unlink one:
+
+  ```powershell
+  herd unlink
+  ```
+
 - Herd ships an MCP server, `herd-mcp.phar` in `%USERPROFILE%\.config\herd\bin`. Use it before the CLI, as the [Service Access](../service-access/SKILL.md) rules say, and register it for Claude Code at user scope with the full path of the file:
 
   ```powershell
   claude mcp add herd -s user -- cmd /c php C:/Users/<user>/.config/herd/bin/herd-mcp.phar
   ```
 
-- Herd serves a Git worktree of a site as a workspace at `<branch>.<site>.test` once you run `herd workspace` in the worktree, created as the [Worktrees and Branches](../worktrees-and-branches/SKILL.md) rules describe. It copies the site's `.env` and shares the site's database by default; its `--database` option takes `clone` or `empty` instead.
+- Don't use Herd's workspaces for a task, although Herd's MCP server tells agents to create one instead of a Git worktree. `herd workspace` and the server's `workspaces` tool create a copy in a folder that Herd chooses, on a branch named after the workspace, outside the Worktrees and Branches rules, and they start only from a site that Herd serves, so the main clone would have to be served too, with whatever its `.env` points at. Don't run `herd workspace:merge` either: it merges the branch into the base branch on the computer, around the PR and its squash merge, and with `--push` it pushes that branch.
 - When a Windows computer moves from Lerd to Herd, export Lerd's databases with `lerd db:export` first, then stop Lerd, because both bind ports 80 and 443. Lerd stays installed, with its data:
 
   ```powershell
